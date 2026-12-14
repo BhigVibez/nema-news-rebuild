@@ -65,7 +65,7 @@ export const demoStates: StateStatus[] = STATE_NAMES.map((name, index) => {
     humidity: `${52 + ((index * 7) % 34)}%`,
     rainfall: `${8 + ((index * 11) % 62)} mm / 24h`,
     trigger: level === 'warning' ? 'River level and rainfall threshold crossed' : 'Routine monitoring',
-    source: 'Reference data (awaiting live feed)',
+    source: 'Awaiting live feed',
     updatedAt: DEMO_TIME,
     confidence: index % 5 === 0 ? 'Medium' : 'High',
     approval: index % 7 === 0 ? 'Pending review' : 'Approved',
@@ -82,7 +82,7 @@ export const demoHazards: HazardEvent[] = [
     lat: 7.73,
     lng: 8.52,
     time: DEMO_TIME,
-    source: 'Reference data (awaiting live feed)',
+    source: 'Awaiting live feed',
     summary: 'Water level is above the local threshold .',
   },
   {
@@ -94,7 +94,7 @@ export const demoHazards: HazardEvent[] = [
     lat: 9.1,
     lng: 6.45,
     time: DEMO_TIME,
-    source: 'Reference data (awaiting live feed)',
+    source: 'Awaiting live feed',
     summary: 'Strong current and poor visibility .',
   },
   {
@@ -106,7 +106,7 @@ export const demoHazards: HazardEvent[] = [
     lat: 6.52,
     lng: 3.38,
     time: DEMO_TIME,
-    source: 'Reference data (awaiting live feed)',
+    source: 'Awaiting live feed',
     summary: 'Short bursts of heavy rain may affect drainage .',
   },
   {
@@ -118,7 +118,7 @@ export const demoHazards: HazardEvent[] = [
     lat: 11.83,
     lng: 13.16,
     time: DEMO_TIME,
-    source: 'Reference data (awaiting live feed)',
+    source: 'Awaiting live feed',
     summary: 'Example area-of-interest marker for conflict reporting .',
   },
 ];
