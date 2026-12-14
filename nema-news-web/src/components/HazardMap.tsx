@@ -116,8 +116,9 @@ export function HazardMap({ states, hazards, selectedState, onSelectState }: Haz
     <div className="map-card">
       <div className="map-toolbar">
         <div>
+          <p className="map-kicker">Live map view</p>
           <h2>Hazard map</h2>
-          <p>Tap a state or marker to see its forecast and actions.</p>
+          <p>Tap a state or marker to see the forecast, risk and next action.</p>
         </div>
         <div className="map-legend" aria-label="Map legend">
           <span><i className="dot warning" /> Warning</span>
@@ -125,10 +126,12 @@ export function HazardMap({ states, hazards, selectedState, onSelectState }: Haz
           <span><i className="dot normal" /> Normal</span>
         </div>
       </div>
-      <div className="map-canvas" ref={containerRef} aria-label="Interactive map of Nigeria" />
+      <div className="map-stage">
+        <div className="map-canvas" ref={containerRef} aria-label="Interactive map of Nigeria" />
+        <div className="map-floating-note">Click a state for details</div>
+      </div>
       <p className="map-note">
-        Map outlines are Nigeria states. Base map by OpenStreetMap. Hazard colours come from the
-        selected feed.
+        Nigeria state boundaries. Base map © OpenStreetMap contributors. Colours show the current alert level.
       </p>
     </div>
   );
