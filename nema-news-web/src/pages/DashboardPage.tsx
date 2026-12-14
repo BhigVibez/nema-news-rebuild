@@ -41,13 +41,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
 
       {feed.notice && <div className="notice-banner" role="status">{feed.notice}</div>}
 
-      <div className="focus-strip" aria-label="Main focus areas">
-        <Link to="/hazards"><strong>1.</strong> Hazard detection</Link>
-        <Link to="/forecast"><strong>2.</strong> Impact forecast</Link>
-        <Link to="/alerts"><strong>3.</strong> Actionable alerts</Link>
-        <Link to="/preparedness"><strong>4.</strong> Preparedness and response</Link>
-      </div>
-
       <section className="pillar-grid">
         <Link to="/hazards" className="pillar-card">
           <p className="eyebrow dark">Focus 1</p>
