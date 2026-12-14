@@ -1,0 +1,135 @@
+import { useEffect, useRef } from 'react';
+import L from 'leaflet';
+import type { FeatureCollection, Geometry } from 'geojson';
+import geoData from '../data/nigeria-states.geo.json';
+import type { AlertLevel, HazardEvent, StateStatus } from '../types';
+import { levelLabel, normaliseStateName } from '../utils';
+
+const GEO = geoData as unknown as FeatureCollection<Geometry, { shapeName?: string }>;
+
+const COLORS: Record<AlertLevel, string> = {
+  warning: '#d93025',
+  watch: '#f59e0b',
+  normal: '#008751',
+};
+
+interface HazardMapProps {
+  states: StateStatus[];
+  hazards: HazardEvent[];
+  selectedState: string | null;
+  onSelectState: (name: string) => void;
+}
+
+function featureName(feature?: { properties?: { shapeName?: string } }): string {
+  return normaliseStateName(feature?.properties?.shapeName ?? 'Unknown');
+}
+
+export function HazardMap({ states, hazards, selectedState, onSelectState }: HazardMapProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const geoRef = useRef<L.GeoJSON | null>(null);
+  const hazardRef = useRef<L.LayerGroup | null>(null);
+
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = L.map(containerRef.current, {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true,
+    }).setView([9.082, 8.675], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18,
+    }).addTo(map);
+
+    const geo = L.geoJSON(GEO, {
+      style: (feature) => ({
+        color: '#ffffff',
+        weight: selectedState && featureName(feature) === selectedState ? 3 : 1,
+        fillColor: COLORS.normal,
+        fillOpacity: 0.62,
+      }),
+      onEachFeature: (feature, layer) => {
+        const name = featureName(feature);
+        layer.bindTooltip(name, { sticky: true, direction: 'top' });
+        layer.on('click', () => onSelectState(name));
+      },
+    }).addTo(map);
+
+    const hazardLayer = L.layerGroup().addTo(map);
+
+    mapRef.current = map;
+    geoRef.current = geo;
+    hazardRef.current = hazardLayer;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+      geoRef.current = null;
+      hazardRef.current = null;
+    };
+  }, [onSelectState]);
+
+  useEffect(() => {
+    const geo = geoRef.current;
+    if (!geo) return;
+
+    geo.eachLayer((layer) => {
+      if (!(layer instanceof L.Path)) return;
+      const feature = (layer as L.Polygon).feature;
+      const name = featureName(feature);
+      const status = states.find((item) => item.name === name);
+      layer.setStyle({
+        color: '#ffffff',
+        weight: selectedState === name ? 3 : 1,
+        fillColor: COLORS[status?.level ?? 'normal'],
+        fillOpacity: selectedState === name ? 0.85 : 0.62,
+      });
+    });
+  }, [states, selectedState]);
+
+  useEffect(() => {
+    const layer = hazardRef.current;
+    if (!layer) return;
+
+    layer.clearLayers();
+    hazards.forEach((hazard) => {
+      L.circleMarker([hazard.lat, hazard.lng], {
+        radius: hazard.level === 'warning' ? 8 : 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: COLORS[hazard.level],
+        fillOpacity: 1,
+      })
+        .bindTooltip(`${hazard.title} - ${hazard.state} (${levelLabel(hazard.level)})`, {
+          sticky: true,
+          direction: 'top',
+        })
+        .on('click', () => onSelectState(hazard.state))
+        .addTo(layer);
+    });
+  }, [hazards, onSelectState]);
+
+  return (
+    <div className="map-card">
+      <div className="map-toolbar">
+        <div>
+          <h2>Hazard map</h2>
+          <p>Tap a state or marker to see its forecast and actions.</p>
+        </div>
+        <div className="map-legend" aria-label="Map legend">
+          <span><i className="dot warning" /> Warning</span>
+          <span><i className="dot watch" /> Watch</span>
+          <span><i className="dot normal" /> Normal</span>
+        </div>
+      </div>
+      <div className="map-canvas" ref={containerRef} aria-label="Interactive map of Nigeria" />
+      <p className="map-note">
+        Map outlines are Nigeria states. Base map by OpenStreetMap. Hazard colours come from the
+        selected feed.
+      </p>
+    </div>
+  );
+}
