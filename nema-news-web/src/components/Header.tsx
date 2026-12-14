@@ -1,9 +1,11 @@
 interface HeaderProps {
   live: boolean;
   updatedAt: string;
+  onRefresh: () => void;
+  refreshing: boolean;
 }
 
-export function Header({ live, updatedAt }: HeaderProps) {
+export function Header({ live, updatedAt, onRefresh, refreshing }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -14,9 +16,14 @@ export function Header({ live, updatedAt }: HeaderProps) {
             <span>Unified National Multi-hazard Early Warning Portal</span>
           </span>
         </a>
-        <span className={`feed-badge ${live ? 'live' : 'demo'}`}>
-          {live ? 'Live feed' : 'Demo data'}
-        </span>
+        <div className="header-actions">
+          <span className={`feed-badge ${live ? 'live' : 'demo'}`}>
+            {live ? 'Live feed' : 'Demo data'}
+          </span>
+          <button className="refresh-button" type="button" onClick={onRefresh} disabled={refreshing}>
+            {refreshing ? 'Checking...' : 'Refresh'}
+          </button>
+        </div>
       </div>
 
       <nav className="main-nav" aria-label="Main navigation">
@@ -29,7 +36,7 @@ export function Header({ live, updatedAt }: HeaderProps) {
         <a href="#resources">Resources</a>
       </nav>
 
-      <div className="header-subline">Feed status: {live ? 'connected' : 'not configured'} - {updatedAt}</div>
+      <div className="header-subline">Feed status: {live ? 'connected' : 'not configured'} - updated {updatedAt}</div>
     </header>
   );
 }

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { HazardEvent, StateStatus } from '../types';
 import { formatTime, levelLabel } from '../utils';
 
@@ -16,6 +17,14 @@ export function ConflictPanel({
   onAreaChange,
   onSelectState,
 }: ConflictPanelProps) {
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail === 'string' && detail) onAreaChange(detail);
+    };
+    window.addEventListener('news:area', handler as EventListener);
+    return () => window.removeEventListener('news:area', handler as EventListener);
+  }, [onAreaChange]);
   const conflicts = hazards.filter(
     (hazard) => hazard.type === 'Conflict' && (area === 'All states' || hazard.state === area),
   );

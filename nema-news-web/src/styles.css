@@ -869,3 +869,11 @@ tbody tr {
     height: 340px;
   }
 }
+
+.header-actions{display:flex;align-items:center;gap:10px;}
+.refresh-button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;}
+.refresh-button:disabled{opacity:.7;cursor:default;}
+.hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+.focus-strip a{padding:10px 12px;border-radius:10px;background:#e8f2ed;color:#245d45;font-size:12px;font-weight:700;text-decoration:none;display:block;}
+.focus-strip a:hover{background:#dbeee5;}
+.secondary-actions{padding-top:0;align-items:center;}

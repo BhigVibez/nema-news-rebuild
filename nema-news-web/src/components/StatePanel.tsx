@@ -81,8 +81,16 @@ export function StatePanel({ state, hazards, onClose }: StatePanelProps) {
         <a className="button-link secondary" href="https://nihsa.gov.ng/" target="_blank" rel="noreferrer">
           Flood status
         </a>
-        <a className="button-link secondary" href="https://nema.gov.ng/" target="_blank" rel="noreferrer">
-          NEMA contact
+        <a className="button-link secondary" href={`https://nema.gov.ng/`} target="_blank" rel="noreferrer">
+          NEMA site
+        </a>
+      </div>
+      <div className="action-row secondary-actions">
+        <a className="text-button" href={`mailto:info@nema.gov.ng?subject=NEWS%20report%20-%20${encodeURIComponent(state.name)}&body=${encodeURIComponent(`State: ${state.name}\nStatus: ${levelLabel(state.level)}\nWater level: ${state.waterLevel}\nHumidity: ${state.humidity}\nForecast: ${state.forecast}\nSource shown in app: ${state.source}`)}`}>
+          Send report
+        </a>
+        <a className="text-button" href={`#conflicts`} onClick={() => window.dispatchEvent(new CustomEvent('news:area', { detail: state.name }))}>
+          Find conflicts in this area
         </a>
       </div>
     </section>
