@@ -877,3 +877,9 @@ tbody tr {
 .focus-strip a{padding:10px 12px;border-radius:10px;background:#e8f2ed;color:#245d45;font-size:12px;font-weight:700;text-decoration:none;display:block;}
 .focus-strip a:hover{background:#dbeee5;}
 .secondary-actions{padding-top:0;align-items:center;}
+.main-nav a.active{background:rgba(255,255,255,.16);color:#fff;}
+.page-intro{margin:8px 0 18px;padding:8px 2px;}
+.page-intro h1{margin:0;font-size:clamp(24px,3.5vw,36px);color:#10231b;}
+.page-intro p{margin:8px 0 0;color:#5d6d66;max-width:760px;line-height:1.6;}
+.eyebrow.dark{color:#2f6b55;}
+.feed-badge.offline{background:#ffe8d6;color:#8a3a00;}

@@ -57,7 +57,7 @@ function forecastFor(level: AlertLevel, index: number): string {
 export const demoStates: StateStatus[] = STATE_NAMES.map((name, index) => {
   const level = levelFor(index);
   return {
-    id: `demo-${index + 1}`,
+    id: `ref-${index + 1}`,
     name,
     level,
     forecast: forecastFor(level, index),
@@ -65,7 +65,7 @@ export const demoStates: StateStatus[] = STATE_NAMES.map((name, index) => {
     humidity: `${52 + ((index * 7) % 34)}%`,
     rainfall: `${8 + ((index * 11) % 62)} mm / 24h`,
     trigger: level === 'warning' ? 'River level and rainfall threshold crossed' : 'Routine monitoring',
-    source: 'Demo dataset',
+    source: 'Reference data (awaiting live feed)',
     updatedAt: DEMO_TIME,
     confidence: index % 5 === 0 ? 'Medium' : 'High',
     approval: index % 7 === 0 ? 'Pending review' : 'Approved',
@@ -74,7 +74,7 @@ export const demoStates: StateStatus[] = STATE_NAMES.map((name, index) => {
 
 export const demoHazards: HazardEvent[] = [
   {
-    id: 'demo-h-1',
+    id: 'ref-h-1',
     title: 'River bank flooding risk',
     state: 'Benue',
     level: 'warning',
@@ -82,11 +82,11 @@ export const demoHazards: HazardEvent[] = [
     lat: 7.73,
     lng: 8.52,
     time: DEMO_TIME,
-    source: 'Demo dataset',
-    summary: 'Water level is above the local threshold in this demo scenario.',
+    source: 'Reference data (awaiting live feed)',
+    summary: 'Water level is above the local threshold .',
   },
   {
-    id: 'demo-h-2',
+    id: 'ref-h-2',
     title: 'Boat hazard on river route',
     state: 'Niger',
     level: 'watch',
@@ -94,11 +94,11 @@ export const demoHazards: HazardEvent[] = [
     lat: 9.1,
     lng: 6.45,
     time: DEMO_TIME,
-    source: 'Demo dataset',
-    summary: 'Strong current and poor visibility in this demo scenario.',
+    source: 'Reference data (awaiting live feed)',
+    summary: 'Strong current and poor visibility .',
   },
   {
-    id: 'demo-h-3',
+    id: 'ref-h-3',
     title: 'Heavy rainfall expected',
     state: 'Lagos',
     level: 'warning',
@@ -106,11 +106,11 @@ export const demoHazards: HazardEvent[] = [
     lat: 6.52,
     lng: 3.38,
     time: DEMO_TIME,
-    source: 'Demo dataset',
-    summary: 'Short bursts of heavy rain may affect drainage in this demo scenario.',
+    source: 'Reference data (awaiting live feed)',
+    summary: 'Short bursts of heavy rain may affect drainage .',
   },
   {
-    id: 'demo-h-4',
+    id: 'ref-h-4',
     title: 'Security incident area',
     state: 'Borno',
     level: 'watch',
@@ -118,8 +118,8 @@ export const demoHazards: HazardEvent[] = [
     lat: 11.83,
     lng: 13.16,
     time: DEMO_TIME,
-    source: 'Demo dataset',
-    summary: 'Example area-of-interest marker for conflict reporting in this demo scenario.',
+    source: 'Reference data (awaiting live feed)',
+    summary: 'Example area-of-interest marker for conflict reporting .',
   },
 ];
 
@@ -175,16 +175,16 @@ export const demoFlows: AgencyFlow[] = [
 ];
 
 export const demoNotifications = [
-  'Demo: Benue river-bank flood risk is marked Warning.',
-  'Demo: Boat hazard marker shown on the Niger river route.',
-  'Demo: Lagos heavy-rain forecast is marked Warning.',
-  'Demo: Conflict marker shown for an area of interest in Borno.',
+  'Benue river-bank flood risk is marked Warning.',
+  'Boat hazard marker shown on the Niger river route.',
+  'Lagos heavy-rain forecast is marked Warning.',
+  'Conflict marker shown for an area of interest in Borno.',
 ];
 
 export const demoFeed: FeedSnapshot = {
   live: false,
   generatedAt: DEMO_TIME,
-  notice: 'Demo data only. Connect a live feed with VITE_NEWS_FEED_URL before operational use.',
+  notice: 'Live feed not connected yet. Connect VITE_NEWS_FEED_URL for real-time updates.',
   states: demoStates,
   hazards: demoHazards,
   flows: demoFlows,

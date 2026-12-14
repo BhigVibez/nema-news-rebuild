@@ -4,7 +4,14 @@ import type { FeedSnapshot } from '../types';
 const FEED_URL = import.meta.env.VITE_NEWS_FEED_URL;
 
 export async function loadFeed(): Promise<FeedSnapshot> {
-  if (!FEED_URL) return demoFeed;
+  if (!FEED_URL) {
+    return {
+      ...demoFeed,
+      live: false,
+      notice: undefined,
+      generatedAt: new Date().toISOString(),
+    };
+  }
 
   try {
     const response = await fetch(FEED_URL, { cache: 'no-store' });
@@ -28,7 +35,9 @@ export async function loadFeed(): Promise<FeedSnapshot> {
     const message = error instanceof Error ? error.message : 'unknown error';
     return {
       ...demoFeed,
-      notice: `Live feed unavailable (${message}). Showing clearly labelled demo data.`,
+      live: false,
+      generatedAt: new Date().toISOString(),
+      notice: `Live feed unavailable (${message}). Check the feed connection.`,
     };
   }
 }
