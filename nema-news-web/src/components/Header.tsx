@@ -30,11 +30,10 @@ export function Header({ live, updatedAt, onRefresh, refreshing }: HeaderProps) 
 
       <nav className="main-nav" aria-label="Main navigation">
         <NavLink to="/" end>Dashboard</NavLink>
-        <NavLink to="/states">States</NavLink>
-        <NavLink to="/boats">Boats</NavLink>
-        <NavLink to="/agencies">Agencies</NavLink>
-        <NavLink to="/conflicts">Conflicts</NavLink>
-        <NavLink to="/resources">Resources</NavLink>
+        <NavLink to="/hazards">Hazard detection</NavLink>
+        <NavLink to="/forecast">Impact forecast</NavLink>
+        <NavLink to="/alerts">Actionable alerts</NavLink>
+        <NavLink to="/preparedness">Preparedness</NavLink>
       </nav>
 
       <div className="header-subline">Feed status: {live ? 'connected' : 'waiting for live feed'} - updated {updatedAt}</div>

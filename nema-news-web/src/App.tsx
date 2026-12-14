@@ -2,11 +2,10 @@
 import { Navigate, Route, Routes, useNavigate, useSearchParams } from 'react-router-dom';
 import { Header } from './components/Header';
 import { DashboardPage } from './pages/DashboardPage';
-import { StatesPage } from './pages/StatesPage';
-import { BoatsPage } from './pages/BoatsPage';
-import { AgenciesPage } from './pages/AgenciesPage';
-import { ConflictsPage } from './pages/ConflictsPage';
-import { ResourcesPage } from './pages/ResourcesPage';
+import { HazardsPage } from './pages/HazardsPage';
+import { ForecastPage } from './pages/ForecastPage';
+import { AlertsPage } from './pages/AlertsPage';
+import { PreparednessPage } from './pages/PreparednessPage';
 import { loadFeed } from './data/feed';
 import type { FeedSnapshot } from './types';
 import { formatTime, highestLevel, levelLabel } from './utils';
@@ -102,11 +101,15 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<DashboardPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={(name) => { handleSelectState(name); }} onCloseState={handleCloseState} />} />
-          <Route path="/states" element={<StatesPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} query={query} onQueryChange={setQuery} />} />
-          <Route path="/boats" element={<BoatsPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/states?state=${encodeURIComponent(name)}`); }} />} />
-          <Route path="/agencies" element={<AgenciesPage feed={feed} />} />
-          <Route path="/conflicts" element={<ConflictsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/states?state=${encodeURIComponent(name)}`); }} />} />
-          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/hazards" element={<HazardsPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} />} />
+          <Route path="/forecast" element={<ForecastPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} query={query} onQueryChange={setQuery} />} />
+          <Route path="/alerts" element={<AlertsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+          <Route path="/preparedness" element={<PreparednessPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+          <Route path="/states" element={<Navigate to="/forecast" replace />} />
+          <Route path="/boats" element={<Navigate to="/preparedness" replace />} />
+          <Route path="/agencies" element={<Navigate to="/alerts" replace />} />
+          <Route path="/conflicts" element={<Navigate to="/alerts" replace />} />
+          <Route path="/resources" element={<Navigate to="/preparedness" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
