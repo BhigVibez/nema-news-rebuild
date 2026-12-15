@@ -15,6 +15,11 @@ interface Props {
   onCloseState: () => void;
 }
 
+function itemReportLabel(count: number): string {
+  if (count === 0) return 'No active report';
+  return `${count} active report${count === 1 ? '' : 's'}`;
+}
+
 export function DashboardPage({ feed, selected, selectedState, onSelectState, onCloseState }: Props) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const topHazards = feed.hazards.slice(0, 4);
@@ -68,52 +73,42 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
                 onFocus={() => setActiveKey(item.key)}
                 aria-label={`Open ${item.label} impact forecast`}
               >
-                <span className="hazard-list-rank">#{index + 1}</span>
-                <span className="hazard-list-image">
-                  <img src={item.image} alt="" />
-                </span>
-                <span className="hazard-list-copy">
-                  <strong>{item.label}</strong>
-                  <small>
-                    {item.reportCount > 0
-                      ? `${item.reportCount} active report${item.reportCount === 1 ? '' : 's'}`
-                      : 'No active report'}
-                  </small>
-                </span>
-                <span className={`status-pill ${item.level}`}>{levelLabel(item.level)}</span>
+                <span className="hazard-list-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="hazard-list-name">{item.label}</span>
+                <span className={`hazard-list-level level-${item.level}`}>{levelLabel(item.level)}</span>
+                <img className="hazard-list-mobile-image" src={item.image} alt="" />
                 <span className="hazard-list-arrow" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
 
-          <aside className={`hazard-preview severity-${active.level}`} aria-live="polite">
-            <div className="hazard-preview-image">
-              <img src={active.image} alt={`${active.label} illustration`} />
-              <span className={`status-pill ${active.level}`}>{levelLabel(active.level)}</span>
-            </div>
-            <div className="hazard-preview-body">
+          <div className={`hazard-image-stack severity-${active.level}`} aria-live="polite">
+            {hazardTypeRows.map((item) => (
+              <div
+                className={`hazard-image-layer ${active.key === item.key ? 'is-active' : ''}`}
+                key={item.key}
+                aria-hidden="true"
+              >
+                <img src={item.image} alt="" />
+              </div>
+            ))}
+            <div className="hazard-image-overlay">
               <p className="map-kicker">Impact snapshot</p>
               <h2>{active.label}</h2>
-              <p className="hazard-preview-desc">{active.description}</p>
-              <dl className="hazard-preview-facts">
-                <div>
-                  <dt>Expected impact</dt>
-                  <dd>{active.forecast}</dd>
-                </div>
-                <div>
-                  <dt>Areas in current feed</dt>
-                  <dd>{activePlaces}</dd>
-                </div>
-                <div>
-                  <dt>Immediate action</dt>
-                  <dd>{active.action}</dd>
-                </div>
-              </dl>
+              <p className="hazard-image-overlay-desc">{active.description}</p>
+              <div className="hazard-overlay-facts">
+                <span className="hazard-overlay-fact">{levelLabel(active.level)} severity</span>
+                <span className="hazard-overlay-fact">
+                  {itemReportLabel(active.reportCount)}
+                </span>
+                <span className="hazard-overlay-fact">{activePlaces}</span>
+              </div>
+              <p className="hazard-overlay-impact">{active.forecast}</p>
               <Link className="text-button" to={`/forecast/${active.slug}`}>
                 View full impact forecast →
               </Link>
             </div>
-          </aside>
+          </div>
         </div>
         <p className="hazard-severity-footnote">
           Severity order: Red (Warning) &gt; Orange (Watch) &gt; Green (Normal). Details reflect the current feed; connect a live feed for real-time updates.
