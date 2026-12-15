@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { HazardMap } from '../components/HazardMap';
 import { AlertsPanel } from '../components/AlertsPanel';
 import { StatePanel } from '../components/StatePanel';
+import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot, HazardEvent, StateStatus } from '../types';
 import { highestLevel, levelLabel } from '../utils';
 
@@ -16,56 +17,76 @@ interface Props {
 export function DashboardPage({ feed, selected, selectedState, onSelectState, onCloseState }: Props) {
   const topHazards = feed.hazards.slice(0, 4);
   const top = highestLevel(feed.states.map((s) => s.level));
-  const warningCount = feed.states.filter((s) => s.level === 'warning').length;
-  const watchCount = feed.states.filter((s) => s.level === 'watch').length;
-  const normalCount = feed.states.filter((s) => s.level === 'normal').length;
+
+  const hazardTypeRows = HAZARD_PROFILES.map((profile) => {
+    const matches = feed.hazards.filter((h) => h.type === profile.key);
+    const rank = matches.reduce((max, h) => Math.max(max, rankForLevel(h.level)), 0);
+    return {
+      ...profile,
+      level: levelFromRank(rank),
+      rank,
+      reportCount: matches.length,
+      affectedStates: Array.from(new Set(matches.map((m) => m.state))),
+    };
+  }).sort((a, b) => b.rank - a.rank || b.reportCount - a.reportCount || a.label.localeCompare(b.label));
+
+  const highestType = hazardTypeRows[0];
 
   return (
     <>
-      <section className="hero hero-portal">
-        <div className="hero-main">
-          <p className="eyebrow">National Early Warning Portal</p>
-          <h1>See the hazard. <span className="hero-accent">Act early.</span></h1>
-          <p className="hero-copy">
-            Nigeria&apos;s official multi-hazard view for detecting risks, understanding impact,
-            sending clear alerts, and supporting preparedness and response.
-          </p>
-          <div className="hero-actions">
-            <Link className="button-link" to="/hazards">See hazard detection</Link>
-            <Link className="button-link secondary" to="/forecast">View impact forecast</Link>
-            <Link className="button-link ghost" to="/alerts">Actionable alerts</Link>
+      <section className="hazard-severity-hero" aria-labelledby="hazard-severity-title">
+        <div className="hazard-severity-head">
+          <div>
+            <p className="eyebrow dark">Nigeria hazard situation</p>
+            <h1 id="hazard-severity-title">Hazard types by severity in Nigeria</h1>
+            <p className="hazard-severity-copy">
+              Choose a hazard to see its forecast, expected impact and recommended actions.
+            </p>
+          </div>
+          <div className="hazard-severity-summary">
+            <span className={`status-pill ${highestType.level}`}>Highest: {highestType.label}</span>
+            <span className="hazard-severity-note">
+              {feed.live ? 'Live feed connected' : 'Reference data shown'}
+            </span>
           </div>
         </div>
 
-        <div className="hero-snapshot" aria-label="National situation snapshot">
-          <div className="snapshot-head">
-            <span className="snapshot-title">National situation snapshot</span>
-            <span className={`status-pill ${top}`}>Highest threat: {levelLabel(top)}</span>
-          </div>
-          <div className="hero-counts">
-            <div className="count-warning">
-              <span className="dot warning" />
-              <strong>{warningCount}</strong>
-              <span>Warning states</span>
-            </div>
-            <div className="count-watch">
-              <span className="dot watch" />
-              <strong>{watchCount}</strong>
-              <span>Watch states</span>
-            </div>
-            <div className="count-normal">
-              <span className="dot normal" />
-              <strong>{normalCount}</strong>
-              <span>Normal states</span>
-            </div>
-            <div className="count-total">
-              <span className="dot total" />
-              <strong>{feed.states.length}</strong>
-              <span>States monitored</span>
-            </div>
-          </div>
-          <p className="snapshot-note">Click a state on the map to see forecast, water level and actions.</p>
+        <div className="hazard-severity-grid">
+          {hazardTypeRows.map((item, index) => (
+            <Link
+              className={`hazard-severity-card severity-${item.level}`}
+              to={`/forecast/${item.slug}`}
+              key={item.key}
+              aria-label={`Open ${item.label} impact forecast`}
+            >
+              <div className="hazard-severity-card-top">
+                <span className="hazard-severity-rank">#{index + 1}</span>
+                <span className={`status-pill ${item.level}`}>{levelLabel(item.level)}</span>
+              </div>
+              <div className="hazard-severity-title-row">
+                <span className="hazard-severity-icon" aria-hidden="true">{item.icon}</span>
+                <div>
+                  <h2>{item.label}</h2>
+                  <p className="hazard-severity-desc">{item.description}</p>
+                </div>
+              </div>
+              <div className="hazard-severity-meta">
+                <span className="hazard-meta-chip">
+                  {item.reportCount > 0 ? `${item.reportCount} active report${item.reportCount === 1 ? '' : 's'}` : 'No active report'}
+                </span>
+                <span className="hazard-meta-chip muted-chip">
+                  {item.affectedStates.length > 0
+                    ? item.affectedStates.slice(0, 2).join(', ') + (item.affectedStates.length > 2 ? ` +${item.affectedStates.length - 2}` : '')
+                    : 'Nationwide monitoring'}
+                </span>
+              </div>
+              <span className="hazard-severity-link">View impact forecast →</span>
+            </Link>
+          ))}
         </div>
+        <p className="hazard-severity-footnote">
+          Severity order: Red (Warning) &gt; Orange (Watch) &gt; Green (Normal). Each card opens a hazard-specific impact forecast.
+        </p>
       </section>
 
       {feed.notice && <div className="notice-banner" role="status"><strong>Status:</strong> {feed.notice}</div>}

@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { DashboardPage } from './pages/DashboardPage';
 import { HazardsPage } from './pages/HazardsPage';
 import { ForecastPage } from './pages/ForecastPage';
+import { HazardForecastPage } from './pages/HazardForecastPage';
 import { AlertsPage } from './pages/AlertsPage';
 import { PreparednessPage } from './pages/PreparednessPage';
 import { loadFeed } from './data/feed';
@@ -101,6 +102,7 @@ export default function App() {
           <Route path="/" element={<DashboardPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={(name) => { handleSelectState(name); }} onCloseState={handleCloseState} />} />
           <Route path="/hazards" element={<HazardsPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} />} />
           <Route path="/forecast" element={<ForecastPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} query={query} onQueryChange={setQuery} />} />
+          <Route path="/forecast/:slug" element={<HazardForecastPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
           <Route path="/alerts" element={<AlertsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
           <Route path="/preparedness" element={<PreparednessPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
           <Route path="/states" element={<Navigate to="/forecast" replace />} />

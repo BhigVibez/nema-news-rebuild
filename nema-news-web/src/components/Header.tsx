@@ -16,7 +16,6 @@ export function Header({ onRefresh, refreshing }: HeaderProps) {
             <img src="/logos/nigeria-coat-of-arms.svg" alt="Nigerian Coat of Arms" className="brand-logo" />
           </span>
           <span className="brand-copy">
-            <span className="brand-kicker">Official national portal</span>
             <strong>Nigeria Early Warning System <span className="brand-accent">(NEWS)</span></strong>
             <span className="brand-sub">Unified National Multi-hazard Early Warning Portal</span>
           </span>

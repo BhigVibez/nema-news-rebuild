@@ -121,6 +121,30 @@ export const demoHazards: HazardEvent[] = [
     source: 'Awaiting live feed',
     summary: 'Example area-of-interest marker for conflict reporting .',
   },
+  {
+    id: 'ref-h-5',
+    title: 'Market fire incident report',
+    state: 'Kano',
+    level: 'watch',
+    type: 'Fire',
+    lat: 12.0,
+    lng: 8.52,
+    time: DEMO_TIME,
+    source: 'Awaiting live feed',
+    summary: 'Fire incident marker for response coordination and public safety guidance.',
+  },
+  {
+    id: 'ref-h-6',
+    title: 'Major road traffic crash hotspot',
+    state: 'Federal Capital Territory',
+    level: 'warning',
+    type: 'RoadCrash',
+    lat: 9.06,
+    lng: 7.49,
+    time: DEMO_TIME,
+    source: 'Awaiting live feed',
+    summary: 'Road traffic crash marker to support emergency response and route advisory.',
+  },
 ];
 
 export const demoFlows: AgencyFlow[] = [
