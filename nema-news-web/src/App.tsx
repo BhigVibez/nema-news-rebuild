@@ -8,7 +8,7 @@ import { AlertsPage } from './pages/AlertsPage';
 import { PreparednessPage } from './pages/PreparednessPage';
 import { loadFeed } from './data/feed';
 import type { FeedSnapshot } from './types';
-import { formatTime, highestLevel, levelLabel } from './utils';
+import { highestLevel, levelLabel } from './utils';
 
 const FEED_CONFIGURED = Boolean(import.meta.env.VITE_NEWS_FEED_URL);
 
@@ -92,8 +92,6 @@ export default function App() {
   return (
     <div className="app-shell" id="top">
       <Header
-        live={feed.live}
-        updatedAt={formatTime(feed.generatedAt)}
         onRefresh={() => void refresh()}
         refreshing={loading}
       />

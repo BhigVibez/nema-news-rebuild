@@ -8,9 +8,9 @@ import { levelLabel, normaliseStateName } from '../utils';
 const GEO = geoData as unknown as FeatureCollection<Geometry, { shapeName?: string }>;
 
 const COLORS: Record<AlertLevel, string> = {
-  warning: '#d93025',
-  watch: '#f59e0b',
-  normal: '#008751',
+  warning: '#c62828',
+  watch: '#f58220',
+  normal: '#1f9d63',
 };
 
 interface HazardMapProps {
@@ -116,7 +116,7 @@ export function HazardMap({ states, hazards, selectedState, onSelectState }: Haz
     <div className="map-card">
       <div className="map-toolbar">
         <div>
-          <p className="map-kicker">Live map view</p>
+          <p className="map-kicker">National situation map</p>
           <h2>Hazard map</h2>
           <p>Tap a state or marker to see the forecast, risk and next action.</p>
         </div>
@@ -131,7 +131,7 @@ export function HazardMap({ states, hazards, selectedState, onSelectState }: Haz
         <div className="map-floating-note">Click a state for details</div>
       </div>
       <p className="map-note">
-        Nigeria state boundaries. Base map © OpenStreetMap contributors. Colours show the current alert level.
+Nigeria state boundaries. Base map © OpenStreetMap contributors. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal).
       </p>
     </div>
   );
