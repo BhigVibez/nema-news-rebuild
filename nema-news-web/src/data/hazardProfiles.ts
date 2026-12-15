@@ -10,6 +10,7 @@ export interface HazardProfile {
   slug: string;
   label: string;
   icon: string;
+  image: string;
   description: string;
   forecast: string;
   impact: string;
@@ -24,6 +25,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'flooding',
     label: 'Flooding',
     icon: '🌊',
+    image: '/hazards/flooding.svg',
     description: 'River overflow, flash floods and coastal flooding.',
     forecast: 'River levels may rise further where rainfall continues. Low-lying roads, markets and riverbank communities are most exposed.',
     impact: 'Possible displacement, road closures, damaged homes and farms, and polluted water sources. Expect disruption to travel and school attendance.',
@@ -36,6 +38,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'social-conflict',
     label: 'Social conflict',
     icon: '⚠️',
+    image: '/hazards/social-conflict.svg',
     description: 'Security incidents and displacement risk by area of interest.',
     forecast: 'Tension may affect access to roads, markets and safe routes. New displacement may be reported if incidents continue.',
     impact: 'Restricted movement, loss of access to services, protection risks for vulnerable people, and pressure on host communities.',
@@ -48,6 +51,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'fire',
     label: 'Fire',
     icon: '🔥',
+    image: '/hazards/fire.svg',
     description: 'Market, bush and structural fire incidents.',
     forecast: 'Dry conditions and dense settlements can allow fire to spread quickly. Smoke may affect nearby communities.',
     impact: 'Loss of life or property, smoke inhalation, displacement, and disruption to markets and local commerce.',
@@ -60,6 +64,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'road-traffic-crashes',
     label: 'Road traffic crashes',
     icon: '🚗',
+    image: '/hazards/road-traffic-crashes.svg',
     description: 'Major crashes and emergency response hotspots.',
     forecast: 'High-risk corridors may see secondary crashes if warning signs and traffic control are not put in place quickly.',
     impact: 'Casualties, blocked routes, delayed emergency response, and disruption to goods and commuter movement.',
@@ -72,6 +77,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'boat-mishaps',
     label: 'Boat mishaps',
     icon: '🚤',
+    image: '/hazards/boat-mishaps.svg',
     description: 'Capsizing risks, unsafe crossings and boat accidents.',
     forecast: 'Strong currents, poor visibility and overloaded vessels increase the risk of further incidents on river routes.',
     impact: 'Drowning or missing persons, disrupted river transport, and delayed delivery of goods and passengers.',
@@ -84,6 +90,7 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     slug: 'severe-weather',
     label: 'Severe weather',
     icon: '🌧️',
+    image: '/hazards/severe-weather.svg',
     description: 'Heavy rain, windstorms and thunderstorms.',
     forecast: 'Short bursts of heavy rain and wind gusts may affect drainage, roofs and road visibility.',
     impact: 'Fallen trees, roof damage, drainage blockage, power disruption and unsafe travel conditions.',

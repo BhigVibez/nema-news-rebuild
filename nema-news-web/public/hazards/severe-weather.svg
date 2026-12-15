@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Severe weather illustration</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf2fb"/>
+      <stop offset="1" stop-color="#f7fbf9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#bg)"/>
+  <g fill="#5d6f69" opacity="0.85">
+    <circle cx="222" cy="146" r="48"/>
+    <circle cx="282" cy="112" r="62"/>
+    <circle cx="352" cy="146" r="46"/>
+    <rect x="214" y="142" width="150" height="52" rx="24"/>
+  </g>
+  <g stroke="#5aa7ff" stroke-width="8" stroke-linecap="round" opacity="0.85">
+    <path d="M226 214 L208 258"/>
+    <path d="M272 214 L254 258"/>
+    <path d="M318 214 L300 258"/>
+    <path d="M364 214 L346 258"/>
+  </g>
+  <path d="M320 228 L288 292 H316 L292 352 L356 272 H324 L346 228Z" fill="#ffd166"/>
+  <g stroke="#0b5ea8" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.6">
+    <path d="M74 168 Q110 150 146 168"/>
+    <path d="M60 194 Q96 176 132 194"/>
+    <path d="M472 180 Q508 162 544 180"/>
+    <path d="M486 206 Q522 188 558 206"/>
+  </g>
+  <path d="M0 344 Q160 322 320 344 T640 344 V400 H0Z" fill="#008751" opacity="0.12"/>
+</svg>

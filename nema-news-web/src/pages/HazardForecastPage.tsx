@@ -39,7 +39,7 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
       <section className="page-intro hazard-detail-intro">
         <Link className="back-link" to="/">← Hazard types by severity</Link>
         <div className="hazard-detail-title">
-          <span className="hazard-detail-icon" aria-hidden="true">{profile.icon}</span>
+          <img className="hazard-detail-image" src={profile.image} alt={`${profile.label} illustration`} />
           <div className="hazard-detail-copy">
             <p className="eyebrow dark">Hazard impact forecast</p>
             <h1>{profile.label}</h1>

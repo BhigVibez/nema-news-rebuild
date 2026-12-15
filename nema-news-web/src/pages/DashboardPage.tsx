@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HazardMap } from '../components/HazardMap';
 import { AlertsPanel } from '../components/AlertsPanel';
@@ -15,22 +16,26 @@ interface Props {
 }
 
 export function DashboardPage({ feed, selected, selectedState, onSelectState, onCloseState }: Props) {
+  const [activeKey, setActiveKey] = useState<string | null>(null);
   const topHazards = feed.hazards.slice(0, 4);
   const top = highestLevel(feed.states.map((s) => s.level));
 
   const hazardTypeRows = HAZARD_PROFILES.map((profile) => {
-    const matches = feed.hazards.filter((h) => h.type === profile.key);
-    const rank = matches.reduce((max, h) => Math.max(max, rankForLevel(h.level)), 0);
+    const matches = feed.hazards.filter((hazard) => hazard.type === profile.key);
+    const rank = matches.reduce((max, hazard) => Math.max(max, rankForLevel(hazard.level)), 0);
     return {
       ...profile,
       level: levelFromRank(rank),
       rank,
       reportCount: matches.length,
-      affectedStates: Array.from(new Set(matches.map((m) => m.state))),
+      affectedStates: Array.from(new Set(matches.map((match) => match.state))),
     };
   }).sort((a, b) => b.rank - a.rank || b.reportCount - a.reportCount || a.label.localeCompare(b.label));
 
-  const highestType = hazardTypeRows[0];
+  const active = hazardTypeRows.find((item) => item.key === activeKey) ?? hazardTypeRows[0];
+  const activePlaces = active.affectedStates.length > 0
+    ? active.affectedStates.join(', ')
+    : 'Nationwide monitoring';
 
   return (
     <>
@@ -40,52 +45,78 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
             <p className="eyebrow dark">Nigeria hazard situation</p>
             <h1 id="hazard-severity-title">Hazard types by severity in Nigeria</h1>
             <p className="hazard-severity-copy">
-              Choose a hazard to see its forecast, expected impact and recommended actions.
+              Hover over a hazard to see its image and impact details. Open it for the full forecast.
             </p>
           </div>
           <div className="hazard-severity-summary">
-            <span className={`status-pill ${highestType.level}`}>Highest: {highestType.label}</span>
+            <span className={`status-pill ${hazardTypeRows[0].level}`}>Highest: {hazardTypeRows[0].label}</span>
             <span className="hazard-severity-note">
               {feed.live ? 'Live feed connected' : 'Reference data shown'}
             </span>
           </div>
         </div>
 
-        <div className="hazard-severity-grid">
-          {hazardTypeRows.map((item, index) => (
-            <Link
-              className={`hazard-severity-card severity-${item.level}`}
-              to={`/forecast/${item.slug}`}
-              key={item.key}
-              aria-label={`Open ${item.label} impact forecast`}
-            >
-              <div className="hazard-severity-card-top">
-                <span className="hazard-severity-rank">#{index + 1}</span>
+        <div className="hazard-explorer">
+          <div className="hazard-list" role="list" aria-label="Hazard types ordered by severity">
+            {hazardTypeRows.map((item, index) => (
+              <Link
+                role="listitem"
+                to={`/forecast/${item.slug}`}
+                key={item.key}
+                className={`hazard-list-row severity-${item.level} ${active.key === item.key ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveKey(item.key)}
+                onFocus={() => setActiveKey(item.key)}
+                aria-label={`Open ${item.label} impact forecast`}
+              >
+                <span className="hazard-list-rank">#{index + 1}</span>
+                <span className="hazard-list-image">
+                  <img src={item.image} alt="" />
+                </span>
+                <span className="hazard-list-copy">
+                  <strong>{item.label}</strong>
+                  <small>
+                    {item.reportCount > 0
+                      ? `${item.reportCount} active report${item.reportCount === 1 ? '' : 's'}`
+                      : 'No active report'}
+                  </small>
+                </span>
                 <span className={`status-pill ${item.level}`}>{levelLabel(item.level)}</span>
-              </div>
-              <div className="hazard-severity-title-row">
-                <span className="hazard-severity-icon" aria-hidden="true">{item.icon}</span>
+                <span className="hazard-list-arrow" aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+
+          <aside className={`hazard-preview severity-${active.level}`} aria-live="polite">
+            <div className="hazard-preview-image">
+              <img src={active.image} alt={`${active.label} illustration`} />
+              <span className={`status-pill ${active.level}`}>{levelLabel(active.level)}</span>
+            </div>
+            <div className="hazard-preview-body">
+              <p className="map-kicker">Impact snapshot</p>
+              <h2>{active.label}</h2>
+              <p className="hazard-preview-desc">{active.description}</p>
+              <dl className="hazard-preview-facts">
                 <div>
-                  <h2>{item.label}</h2>
-                  <p className="hazard-severity-desc">{item.description}</p>
+                  <dt>Expected impact</dt>
+                  <dd>{active.forecast}</dd>
                 </div>
-              </div>
-              <div className="hazard-severity-meta">
-                <span className="hazard-meta-chip">
-                  {item.reportCount > 0 ? `${item.reportCount} active report${item.reportCount === 1 ? '' : 's'}` : 'No active report'}
-                </span>
-                <span className="hazard-meta-chip muted-chip">
-                  {item.affectedStates.length > 0
-                    ? item.affectedStates.slice(0, 2).join(', ') + (item.affectedStates.length > 2 ? ` +${item.affectedStates.length - 2}` : '')
-                    : 'Nationwide monitoring'}
-                </span>
-              </div>
-              <span className="hazard-severity-link">View impact forecast →</span>
-            </Link>
-          ))}
+                <div>
+                  <dt>Areas in current feed</dt>
+                  <dd>{activePlaces}</dd>
+                </div>
+                <div>
+                  <dt>Immediate action</dt>
+                  <dd>{active.action}</dd>
+                </div>
+              </dl>
+              <Link className="text-button" to={`/forecast/${active.slug}`}>
+                View full impact forecast →
+              </Link>
+            </div>
+          </aside>
         </div>
         <p className="hazard-severity-footnote">
-          Severity order: Red (Warning) &gt; Orange (Watch) &gt; Green (Normal). Each card opens a hazard-specific impact forecast.
+          Severity order: Red (Warning) &gt; Orange (Watch) &gt; Green (Normal). Details reflect the current feed; connect a live feed for real-time updates.
         </p>
       </section>
 

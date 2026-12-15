@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Flooding illustration</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f6ff"/>
+      <stop offset="1" stop-color="#f7fbf9"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fd8"/>
+      <stop offset="1" stop-color="#0b5ea8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#sky)"/>
+  <circle cx="536" cy="76" r="34" fill="#ffd166" opacity="0.9"/>
+  <path d="M0 232 Q80 210 160 232 T320 232 T480 232 T640 232 V400 H0Z" fill="#9dd6f5" opacity="0.55"/>
+  <g transform="translate(178 92)">
+    <rect x="52" y="78" width="176" height="146" rx="8" fill="#ffffff"/>
+    <path d="M36 82 L140 18 L244 82Z" fill="#0b5ea8"/>
+    <rect x="84" y="108" width="46" height="42" rx="4" fill="#bfe4ff"/>
+    <rect x="152" y="108" width="46" height="42" rx="4" fill="#bfe4ff"/>
+    <rect x="112" y="156" width="56" height="68" rx="4" fill="#008751"/>
+    <circle cx="156" cy="190" r="3" fill="#ffffff"/>
+  </g>
+  <path d="M0 286 Q80 266 160 286 T320 286 T480 286 T640 286 V400 H0Z" fill="url(#water)" opacity="0.92"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <path d="M24 320 Q64 306 104 320 T184 320"/>
+    <path d="M224 344 Q264 330 304 344 T384 344"/>
+    <path d="M424 318 Q464 304 504 318 T584 318"/>
+    <path d="M96 372 Q136 358 176 372 T256 372"/>
+    <path d="M392 374 Q432 360 472 374 T552 374"/>
+  </g>
+  <g transform="translate(486 210)">
+    <circle cx="0" cy="0" r="26" fill="#f58220"/>
+    <path d="M0 -15 V3" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="13" r="3.5" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Boat mishap illustration</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f6ff"/>
+      <stop offset="1" stop-color="#f7fbf9"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8fd8"/>
+      <stop offset="1" stop-color="#0b5ea8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="28" fill="url(#sky)"/>
+  <circle cx="112" cy="84" r="30" fill="#ffd166"/>
+  <g fill="#c9d5d2" opacity="0.5">
+    <circle cx="410" cy="84" r="26"/>
+    <circle cx="446" cy="68" r="20"/>
+    <circle cx="482" cy="88" r="28"/>
+  </g>
+  <path d="M0 236 Q80 216 160 236 T320 236 T480 236 T640 236 V400 H0Z" fill="url(#sea)" opacity="0.92"/>
+  <g transform="translate(226 196) rotate(-9)">
+    <path d="M-28 92 L206 92 L176 132 H2Z" fill="#f58220"/>
+    <rect x="56" y="24" width="16" height="68" rx="4" fill="#8e4b3c"/>
+    <path d="M70 30 L142 82 H70Z" fill="#ffffff"/>
+    <path d="M54 32 L16 82 H54Z" fill="#ffd166"/>
+  </g>
+  <g transform="translate(468 268)">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#ffffff" stroke-width="12"/>
+    <path d="M-24 -24 L24 24 M24 -24 L-24 24" stroke="#b31f1f" stroke-width="10"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <path d="M26 300 Q66 286 106 300 T186 300"/>
+    <path d="M320 338 Q360 324 400 338 T480 338"/>
+    <path d="M150 372 Q190 358 230 372 T310 372"/>
+  </g>
+</svg>
