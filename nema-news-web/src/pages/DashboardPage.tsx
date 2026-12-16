@@ -87,9 +87,9 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
               <div
                 className={`hazard-image-layer ${active.key === item.key ? 'is-active' : ''}`}
                 key={item.key}
-                aria-hidden="true"
+                aria-hidden={active.key !== item.key}
               >
-                <img src={item.image} alt="" />
+                <img src={item.image} alt={active.key === item.key ? item.imageAlt : ''} loading="lazy" />
               </div>
             ))}
             <div className="hazard-image-overlay">
@@ -104,9 +104,14 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
                 <span className="hazard-overlay-fact">{activePlaces}</span>
               </div>
               <p className="hazard-overlay-impact">{active.forecast}</p>
-              <Link className="text-button" to={`/forecast/${active.slug}`}>
-                View full impact forecast →
-              </Link>
+              <div className="hazard-overlay-actions">
+                <Link className="text-button" to={`/forecast/${active.slug}`}>
+                  View full impact forecast →
+                </Link>
+                <a className="hazard-photo-credit" href={active.imageSourceUrl} target="_blank" rel="noreferrer">
+                  Photo: {active.imageSource}
+                </a>
+              </div>
             </div>
           </div>
         </div>

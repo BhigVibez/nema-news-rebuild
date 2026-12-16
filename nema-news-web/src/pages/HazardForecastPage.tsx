@@ -39,7 +39,7 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
       <section className="page-intro hazard-detail-intro">
         <Link className="back-link" to="/">← Hazard types by severity</Link>
         <div className="hazard-detail-title">
-          <img className="hazard-detail-image" src={profile.image} alt={`${profile.label} illustration`} />
+          <img className="hazard-detail-image" src={profile.image} alt={profile.imageAlt} />
           <div className="hazard-detail-copy">
             <p className="eyebrow dark">Hazard impact forecast</p>
             <h1>{profile.label}</h1>
@@ -69,6 +69,9 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
           <p className="fine-print">
             Guidance is based on the reference hazard profile and the current NEWS feed.
             {feed.live ? ' Live feed connected.' : ' Reference data shown; connect a live feed for real-time updates.'}
+          </p>
+          <p className="fine-print">
+            Photo: <a href={profile.imageSourceUrl} target="_blank" rel="noreferrer">{profile.imageSource}</a>
           </p>
         </article>
 

@@ -418,6 +418,9 @@ section[id] { scroll-margin-top: 160px; }
 }
 .hazard-overlay-impact { margin:0 0 14px; font-size:13px; line-height:1.6; color:#e7f2ee; max-width:70ch; }
 .hazard-image-overlay .text-button { color:#fff; border-bottom-color:rgba(255,255,255,.6); }
+.hazard-overlay-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.hazard-photo-credit { color:#d7ece3; font-size:11px; text-decoration:underline; text-underline-offset:2px; }
+.hazard-photo-credit:hover { color:#fff; }
 
 /* Hazard-specific impact forecast */
 .back-link { display:inline-flex; align-items:center; gap:6px; color:#0b5ea8; font-size:13px; font-weight:800; text-decoration:none; }
