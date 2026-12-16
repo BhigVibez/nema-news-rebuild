@@ -1,13 +1,8 @@
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { MdaDropdown } from './MdaDropdown';
 import { TopAgencies } from './TopAgencies';
 
-interface HeaderProps {
-  onRefresh: () => void;
-  refreshing: boolean;
-}
-
-export function Header({ onRefresh, refreshing }: HeaderProps) {
+export function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -23,13 +18,6 @@ export function Header({ onRefresh, refreshing }: HeaderProps) {
 
         <div className="header-right">
           <TopAgencies />
-          <div className="header-actions">
-            <button className="refresh-button" type="button" onClick={onRefresh} disabled={refreshing}>
-              <span className="refresh-icon" aria-hidden="true">↻</span>
-              {refreshing ? 'Checking...' : 'Refresh'}
-            </button>
-            <Link className="header-cta" to="/hazards">Open map</Link>
-          </div>
         </div>
       </div>
 

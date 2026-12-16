@@ -18,22 +18,18 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [area, setArea] = useState('All states');
-  const [loading, setLoading] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const selectedState = searchParams.get('state');
 
   const refresh = useCallback(async () => {
-    setLoading(true);
     try {
       const data = await loadFeed();
       setFeed(data);
       setError(null);
     } catch (reason: unknown) {
       setError(reason instanceof Error ? reason.message : 'Could not load the feed.');
-    } finally {
-      setLoading(false);
     }
   }, []);
 
@@ -92,10 +88,7 @@ export default function App() {
 
   return (
     <div className="app-shell" id="top">
-      <Header
-        onRefresh={() => void refresh()}
-        refreshing={loading}
-      />
+      <Header />
 
       <main>
         <Routes>
