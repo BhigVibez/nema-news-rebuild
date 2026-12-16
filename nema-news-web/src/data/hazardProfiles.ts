@@ -2,7 +2,7 @@ import type { AlertLevel, HazardEvent } from '../types';
 
 export type HazardTypeKey = Extract<
   HazardEvent['type'],
-  'Flood' | 'Conflict' | 'Fire' | 'RoadCrash' | 'Boat' | 'Rain'
+  'Flood' | 'Conflict' | 'Fire' | 'RoadCrash' | 'Boat' | 'Rain' | 'BuildingCollapse'
 >;
 
 export interface HazardProfile {
@@ -118,6 +118,22 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     action: 'Secure loose property, avoid exposed roads, and stay alert to weather updates.',
     partners: ['NiMet', 'NASRDA', 'NEMA'],
     trigger: 'Rainfall or wind threshold alert',
+  },
+  {
+    key: 'BuildingCollapse',
+    slug: 'building-collapse',
+    label: 'Building collapse',
+    icon: '???',
+    image: '/hazards/building-collapse.jpg',
+    imageAlt: 'Collapsed building site in Port Harcourt, Nigeria with emergency responders',
+    imageSource: 'Wikimedia Commons (Aborisadeadetona)',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:2026_Port_Harcourt_building_collapse_20.jpg',
+    description: 'Structural failure of buildings under construction or in use.',
+    forecast: 'Heavy rain, poor construction, or weak structures can increase collapse risk. Nearby buildings and roads may be affected during rescue operations.',
+    impact: 'Deaths or injuries, trapped people, blocked roads, damaged nearby property, and displacement of residents.',
+    action: 'Stay away from the collapsed area, report trapped persons to emergency services, and do not enter damaged buildings until cleared.',
+    partners: ['NEMA', 'State SEMA', 'Fire Service', 'Police', 'Health agencies'],
+    trigger: 'Building collapse incident report',
   },
 ];
 

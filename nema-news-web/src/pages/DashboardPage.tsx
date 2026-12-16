@@ -5,7 +5,7 @@ import { AlertsPanel } from '../components/AlertsPanel';
 import { StatePanel } from '../components/StatePanel';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot, HazardEvent, StateStatus } from '../types';
-import { highestLevel, levelLabel } from '../utils';
+import { levelLabel } from '../utils';
 
 interface Props {
   feed: FeedSnapshot;
@@ -23,7 +23,6 @@ function itemReportLabel(count: number): string {
 export function DashboardPage({ feed, selected, selectedState, onSelectState, onCloseState }: Props) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const topHazards = feed.hazards.slice(0, 4);
-  const top = highestLevel(feed.states.map((s) => s.level));
 
   const hazardTypeRows = HAZARD_PROFILES.map((profile) => {
     const matches = feed.hazards.filter((hazard) => hazard.type === profile.key);
@@ -127,42 +126,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
         <div className="map-sidebar">
           <AlertsPanel notifications={feed.notifications} />
           <StatePanel state={selected} hazards={feed.hazards} onClose={onCloseState} />
-        </div>
-      </section>
-
-      <section className="focus-section">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow dark">The 4 pillars</p>
-            <h2>Main focus areas</h2>
-            <p className="muted">The core early warning actions, from detection to response.</p>
-          </div>
-        </div>
-        <div className="pillar-grid">
-          <Link to="/hazards" className="pillar-card pillar-red">
-            <div className="pillar-top"><span className="pillar-num">1</span><p className="eyebrow dark">Focus 1</p></div>
-            <h2>Hazard detection</h2>
-            <p>Identify the types of hazards and the highest level of threat.</p>
-            <span className={`status-pill ${top}`}>Highest threat: {levelLabel(top)}</span>
-          </Link>
-          <Link to="/forecast" className="pillar-card pillar-blue">
-            <div className="pillar-top"><span className="pillar-num">2</span><p className="eyebrow dark">Focus 2</p></div>
-            <h2>Impact forecast</h2>
-            <p>See the expected impact of each hazard, with one consolidated forecast.</p>
-            <span className="text-button">Open forecast →</span>
-          </Link>
-          <Link to="/alerts" className="pillar-card pillar-orange">
-            <div className="pillar-top"><span className="pillar-num">3</span><p className="eyebrow dark">Focus 3</p></div>
-            <h2>Actionable alerts</h2>
-            <p>Get clear alerts that can reach vulnerable communities.</p>
-            <span className="text-button">Open alerts →</span>
-          </Link>
-          <Link to="/preparedness" className="pillar-card pillar-green">
-            <div className="pillar-top"><span className="pillar-num">4</span><p className="eyebrow dark">Focus 4</p></div>
-            <h2>Preparedness and response</h2>
-            <p>Find simple information to support preparedness and response.</p>
-            <span className="text-button">Open guidance →</span>
-          </Link>
         </div>
       </section>
 

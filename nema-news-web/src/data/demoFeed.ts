@@ -145,6 +145,18 @@ export const demoHazards: HazardEvent[] = [
     source: 'Awaiting live feed',
     summary: 'Road traffic crash marker to support emergency response and route advisory.',
   },
+  {
+    id: 'ref-h-7',
+    title: 'Building collapse incident report',
+    state: 'Rivers',
+    level: 'warning',
+    type: 'BuildingCollapse',
+    lat: 4.8156,
+    lng: 7.0498,
+    time: DEMO_TIME,
+    source: 'Awaiting live feed',
+    summary: 'Building collapse marker for rescue coordination, public safety, and structural risk updates.',
+  },
 ];
 
 export const demoFlows: AgencyFlow[] = [

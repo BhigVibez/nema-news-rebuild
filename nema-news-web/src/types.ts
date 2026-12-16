@@ -20,7 +20,7 @@ export interface HazardEvent {
   title: string;
   state: string;
   level: AlertLevel;
-  type: 'Flood' | 'Boat' | 'Rain' | 'Wind' | 'Conflict' | 'Fire' | 'RoadCrash' | 'Other';
+  type: 'Flood' | 'Boat' | 'Rain' | 'Wind' | 'Conflict' | 'Fire' | 'RoadCrash' | 'BuildingCollapse' | 'Other';
   lat: number;
   lng: number;
   time: string;
