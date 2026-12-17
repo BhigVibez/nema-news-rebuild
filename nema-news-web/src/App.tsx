@@ -88,7 +88,7 @@ export default function App() {
 
   return (
     <div className="app-shell" id="top">
-      <Header />
+      <Header notifications={feed.notifications} />
 
       <main>
         <Routes>

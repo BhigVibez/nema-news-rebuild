@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HazardMap } from '../components/HazardMap';
-import { AlertsPanel } from '../components/AlertsPanel';
 import { StatePanel } from '../components/StatePanel';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot, HazardEvent, StateStatus } from '../types';
@@ -24,17 +23,18 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const topHazards = feed.hazards.slice(0, 4);
 
-  const hazardTypeRows = HAZARD_PROFILES.map((profile) => {
+  const hazardTypeRows = HAZARD_PROFILES.map((profile, profileIndex) => {
     const matches = feed.hazards.filter((hazard) => hazard.type === profile.key);
     const rank = matches.reduce((max, hazard) => Math.max(max, rankForLevel(hazard.level)), 0);
     return {
       ...profile,
+      profileIndex,
       level: levelFromRank(rank),
       rank,
       reportCount: matches.length,
       affectedStates: Array.from(new Set(matches.map((match) => match.state))),
     };
-  }).sort((a, b) => b.rank - a.rank || b.reportCount - a.reportCount || a.label.localeCompare(b.label));
+  }).sort((a, b) => b.rank - a.rank || b.reportCount - a.reportCount || a.profileIndex - b.profileIndex);
 
   const active = hazardTypeRows.find((item) => item.key === activeKey) ?? hazardTypeRows[0];
   const activePlaces = active.affectedStates.length > 0
@@ -124,7 +124,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
       <section className="map-layout" id="map">
         <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} onSelectState={onSelectState} />
         <div className="map-sidebar">
-          <AlertsPanel notifications={feed.notifications} />
           <StatePanel state={selected} hazards={feed.hazards} onClose={onCloseState} />
         </div>
       </section>

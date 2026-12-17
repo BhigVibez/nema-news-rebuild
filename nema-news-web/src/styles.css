@@ -83,6 +83,44 @@ button, input, select { font: inherit; }
   transition: background .15s ease, transform .15s ease;
 }
 .top-agency:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+
+/* Notification bell (header) */
+.notification-bell { position: relative; }
+.notification-bell-button {
+  position: relative; width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid #dbe7e2; background: #fff; color: #0f5f3f;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+.notification-bell-button:hover, .notification-bell:focus-within .notification-bell-button {
+  background: #f3faf7; border-color: #9fceb8;
+}
+.notification-bell-button:focus-visible { outline: 3px solid rgba(0,135,81,.2); outline-offset: 2px; }
+.notification-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px;
+  padding: 0 5px; border-radius: 999px; background: #d93025; color: #fff;
+  font-size: 10px; font-weight: 800; line-height: 20px; text-align: center;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.notification-dropdown {
+  position: absolute; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 32px));
+  background: #fff; border: 1px solid #dbe7e2; border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(16,24,20,.14); padding: 0; z-index: 120;
+  opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.notification-bell:hover .notification-dropdown,
+.notification-bell:focus-within .notification-dropdown {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+.notification-dropdown-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding: 14px 16px; border-bottom: 1px solid #edf2f0;
+}
+.notification-dropdown-head strong { font-size: 14px; color: #17352b; }
+.notification-empty { padding: 16px; margin: 0; font-size: 13px; }
+.notification-list { padding: 6px 16px; max-height: 320px; overflow: auto; }
+.notification-list li { padding: 12px 0; font-size: 13px; }
 .top-agency-logo-wrap {
   width: 34px; height: 34px; display:grid; place-items:center;
   background:#fff; border-radius: 9px; padding: 3px; overflow:hidden;

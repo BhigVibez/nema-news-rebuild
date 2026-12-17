@@ -1,4 +1,3 @@
-import { AlertsPanel } from '../components/AlertsPanel';
 import { AgencyPanel } from '../components/AgencyPanel';
 import { ConflictPanel } from '../components/ConflictPanel';
 import type { FeedSnapshot } from '../types';
@@ -24,7 +23,6 @@ export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
           <AgencyPanel flows={feed.flows} states={feed.states} live={feed.live} />
         </div>
         <div className="map-sidebar">
-          <AlertsPanel notifications={feed.notifications} />
           <div className="side-card" style={{padding: 18}}>
             <h2 style={{marginTop:0, fontSize:18}}>How alerts reach people</h2>
             <p className="muted" style={{fontSize:13, lineHeight:1.6}}>

@@ -2,7 +2,13 @@ import { NavLink } from 'react-router-dom';
 import { MdaDropdown } from './MdaDropdown';
 import { TopAgencies } from './TopAgencies';
 
-export function Header() {
+interface HeaderProps {
+  notifications: string[];
+}
+
+export function Header({ notifications }: HeaderProps) {
+  const count = notifications.length;
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -18,6 +24,39 @@ export function Header() {
 
         <div className="header-right">
           <TopAgencies />
+          <div className="notification-bell" aria-label="Notifications">
+            <button
+              type="button"
+              className="notification-bell-button"
+              aria-haspopup="true"
+              aria-label={count > 0 ? `${count} notifications` : 'No notifications'}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3a5 5 0 0 0-5 5v2.5c0 .8-.3 1.6-.9 2.2L5 14h14l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a5 5 0 0 0-5-5Z" />
+                <path d="M9 17a3 3 0 0 0 6 0" />
+              </svg>
+              {count > 0 && <span className="notification-badge">{count}</span>}
+            </button>
+
+            <div className="notification-dropdown" role="status" aria-live="polite">
+              <div className="notification-dropdown-head">
+                <strong>Notifications</strong>
+                <span className="count-pill">{count}</span>
+              </div>
+              {count === 0 ? (
+                <p className="muted notification-empty">No notifications in the current feed.</p>
+              ) : (
+                <ul className="notice-list notification-list">
+                  {notifications.map((notice, index) => (
+                    <li key={`${notice}-${index}`}>
+                      <span className="notice-icon" aria-hidden="true">!</span>
+                      <span>{notice}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
