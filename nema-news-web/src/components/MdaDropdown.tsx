@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 
-const MDAS = [
+interface MdaItem {
+  name: string;
+  role: string;
+  logo: string;
+  url: string;
+  internal?: boolean;
+}
+
+const MDAS: MdaItem[] = [
   { name: 'NEMA', role: 'National Emergency Management Agency', logo: '/logos/nema.png', url: 'https://nema.gov.ng/' },
   { name: 'NiMet', role: 'Nigerian Meteorological Agency', logo: '/logos/nimet.png', url: 'https://nimet.gov.ng/' },
   { name: 'NIHSA', role: 'Nigeria Hydrological Services Agency', logo: '/logos/nihsa.png', url: 'https://nihsa.gov.ng/' },
   { name: 'NASRDA', role: 'National Space Research and Development Agency', logo: '/logos/nasrda.png', url: 'https://nasrda.gov.ng/' },
-  { name: 'NCC', role: 'Nigerian Communications Commission', logo: '/logos/ncc.png', url: 'https://www.ncc.gov.ng/' },
+  { name: 'NCC', role: 'Nigerian Communications Commission', logo: '/logos/ncc.png', url: '/mda/ncc', internal: true },
   { name: 'NCDC', role: 'Nigeria Centre for Disease Control', logo: '/logos/ncdc.jpg', url: 'https://ncdc.gov.ng/' },
   { name: 'Federal Ministry of Health & Social Welfare', role: 'Health emergencies & epidemic response', logo: '/logos/fmoh.png', url: 'https://health.gov.ng/' },
   { name: 'Federal Ministry of Environment', role: 'Environment, drought & climate risk', logo: '/logos/fmenv.png', url: 'https://environment.gov.ng/' },
@@ -86,25 +95,43 @@ export function MdaDropdown() {
         <span>All agencies in the NEWS coordination network</span>
       </div>
       <div className="mda-grid">
-        {MDAS.map((mda) => (
-          <a
-            key={mda.name}
-            className="mda-item"
-            href={mda.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            role="menuitem"
-            onClick={() => setOpen(false)}
-          >
-            <span className="mda-logo-wrap">
-              <img src={mda.logo} alt={`${mda.name} logo`} className="mda-logo" loading="lazy" />
-            </span>
-            <span className="mda-text">
-              <span className="mda-name">{mda.name}</span>
-              <span className="mda-role">{mda.role}</span>
-            </span>
-          </a>
-        ))}
+        {MDAS.map((mda) => {
+          const content = (
+            <>
+              <span className="mda-logo-wrap">
+                <img src={mda.logo} alt={`${mda.name} logo`} className="mda-logo" loading="lazy" />
+              </span>
+              <span className="mda-text">
+                <span className="mda-name">{mda.name}</span>
+                <span className="mda-role">{mda.role}</span>
+                {mda.internal && <span className="mda-note">Open report desk</span>}
+              </span>
+            </>
+          );
+          return mda.internal ? (
+            <Link
+              key={mda.name}
+              className="mda-item"
+              to={mda.url}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+            >
+              {content}
+            </Link>
+          ) : (
+            <a
+              key={mda.name}
+              className="mda-item"
+              href={mda.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+            >
+              {content}
+            </a>
+          );
+        })}
       </div>
     </div>
   );
@@ -121,7 +148,12 @@ export function MdaDropdown() {
         className="mda-trigger"
         aria-haspopup="true"
         aria-expanded={open}
-        onClick={() => (open ? setOpen(false) : show())}
+        onClick={(event) => {
+          // Hover already opens the menu for pointer users; a pointer click should keep it open.
+          // Keyboard activation has no hover, so it keeps the normal toggle behaviour.
+          if (event.detail === 0) open ? setOpen(false) : show();
+          else show();
+        }}
       >
         <span className="nav-dot nav-dot-blue" aria-hidden="true" />
         MDAs

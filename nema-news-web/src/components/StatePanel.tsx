@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { HazardEvent, StateStatus } from '../types';
 import { formatTime, levelLabel } from '../utils';
 
@@ -87,9 +88,9 @@ export function StatePanel({ state, hazards, onClose, variant = 'card' }: StateP
         </a>
       </div>
       <div className="action-row secondary-actions">
-        <a className="text-button" href={`mailto:info@nema.gov.ng?subject=NEWS%20report%20-%20${encodeURIComponent(state.name)}&body=${encodeURIComponent(`State: ${state.name}\nStatus: ${levelLabel(state.level)}\nWater level: ${state.waterLevel}\nHumidity: ${state.humidity}\nForecast: ${state.forecast}\nSource shown in app: ${state.source}`)}`}>
+        <Link className="text-button" to={`/mda/ncc?state=${encodeURIComponent(state.name)}`}>
           Send report
-        </a>
+        </Link>
         <a className="text-button" href={`#conflicts`} onClick={() => window.dispatchEvent(new CustomEvent('news:area', { detail: state.name }))}>
           Find conflicts in this area
         </a>

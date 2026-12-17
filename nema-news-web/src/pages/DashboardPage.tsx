@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HazardMap } from '../components/HazardMap';
+import { HazardUpdatesSlider } from '../components/HazardUpdatesSlider';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
-import type { FeedSnapshot, HazardEvent, StateStatus } from '../types';
+import type { FeedSnapshot, StateStatus } from '../types';
 import { levelLabel } from '../utils';
 
 interface Props {
@@ -131,20 +132,7 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
             </div>
             <Link className="text-button" to="/hazards">See all hazards →</Link>
           </div>
-          <div className="item-grid">
-            {topHazards.map((hazard: HazardEvent) => (
-              <article className={`item-card item-${hazard.level}`} key={hazard.id}>
-                <div className="item-top">
-                  <span className={`status-pill ${hazard.level}`}>{levelLabel(hazard.level)}</span>
-                  <span className="item-type">{hazard.type}</span>
-                </div>
-                <h3>{hazard.title}</h3>
-                <p>{hazard.summary}</p>
-                <p className="fine-print">{hazard.state} • {hazard.source}</p>
-                <button className="text-button" type="button" onClick={() => onSelectState(hazard.state)}>View on map →</button>
-              </article>
-            ))}
-          </div>
+          <HazardUpdatesSlider hazards={topHazards} onSelectState={onSelectState} />
         </div>
       </section>
     </>

@@ -7,6 +7,7 @@ import { ForecastPage } from './pages/ForecastPage';
 import { HazardForecastPage } from './pages/HazardForecastPage';
 import { AlertsPage } from './pages/AlertsPage';
 import { PreparednessPage } from './pages/PreparednessPage';
+import { NccReportDeskPage } from './pages/NccReportDeskPage';
 import { loadFeed } from './data/feed';
 import type { FeedSnapshot } from './types';
 import { highestLevel, levelLabel } from './utils';
@@ -98,6 +99,8 @@ export default function App() {
           <Route path="/forecast/:slug" element={<HazardForecastPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
           <Route path="/alerts" element={<AlertsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
           <Route path="/preparedness" element={<PreparednessPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+          <Route path="/mda/ncc" element={<NccReportDeskPage feed={feed} />} />
+          <Route path="/mda" element={<Navigate to="/mda/ncc" replace />} />
           <Route path="/states" element={<Navigate to="/forecast" replace />} />
           <Route path="/boats" element={<Navigate to="/preparedness" replace />} />
           <Route path="/agencies" element={<Navigate to="/alerts" replace />} />
