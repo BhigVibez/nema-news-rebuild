@@ -70,9 +70,6 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
             Guidance is based on the reference hazard profile and the current NEWS feed.
             {feed.live ? ' Live feed connected.' : ' Reference data shown; connect a live feed for real-time updates.'}
           </p>
-          <p className="fine-print">
-            Photo: <a href={profile.imageSourceUrl} target="_blank" rel="noreferrer">{profile.imageSource}</a>
-          </p>
         </article>
 
         <aside className="content-card hazard-detail-side">

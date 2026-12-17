@@ -1,5 +1,4 @@
 import { HazardMap } from '../components/HazardMap';
-import { StatePanel } from '../components/StatePanel';
 import type { FeedSnapshot, StateStatus } from '../types';
 import { highestLevel, levelLabel } from '../utils';
 
@@ -42,11 +41,8 @@ export function HazardsPage({ feed, selected, selectedState, onSelectState, onCl
         </article>
       </div>
 
-      <section className="map-layout">
-        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} onSelectState={onSelectState} />
-        <div className="map-sidebar">
-          <StatePanel state={selected} hazards={feed.hazards} onClose={onCloseState} />
-        </div>
+      <section className="map-layout map-layout-full">
+        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} selected={selected} onSelectState={onSelectState} onCloseState={onCloseState} />
       </section>
     </>
   );

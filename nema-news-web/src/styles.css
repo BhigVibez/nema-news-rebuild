@@ -457,8 +457,6 @@ section[id] { scroll-margin-top: 160px; }
 .hazard-overlay-impact { margin:0 0 14px; font-size:13px; line-height:1.6; color:#e7f2ee; max-width:70ch; }
 .hazard-image-overlay .text-button { color:#fff; border-bottom-color:rgba(255,255,255,.6); }
 .hazard-overlay-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-.hazard-photo-credit { color:#d7ece3; font-size:11px; text-decoration:underline; text-underline-offset:2px; }
-.hazard-photo-credit:hover { color:#fff; }
 
 /* Hazard-specific impact forecast */
 .back-link { display:inline-flex; align-items:center; gap:6px; color:#0b5ea8; font-size:13px; font-weight:800; text-decoration:none; }
@@ -540,6 +538,7 @@ section[id] { scroll-margin-top: 160px; }
 
 /* Map layout */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(340px, 0.9fr); gap: 20px; align-items: start; }
+.map-layout.map-layout-full { grid-template-columns: minmax(0, 1fr); }
 .map-card, .side-card, .content-card {
   background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden;
 }
@@ -564,6 +563,19 @@ section[id] { scroll-margin-top: 160px; }
   box-shadow: 0 8px 20px rgba(10,40,28,0.1); backdrop-filter: blur(6px);
 }
 .map-note, .fine-print { margin: 0; padding: 12px 22px; font-size: 12px; color: #6b7c76; line-height: 1.6; }
+.map-state-overlay {
+  position: absolute; top: 16px; right: 16px; width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px); overflow: auto; z-index: 700;
+  border-radius: 16px; box-shadow: 0 18px 40px rgba(10,24,20,.28);
+}
+.map-state-overlay .state-panel { margin: 0; border: 1px solid #dbe7e2; border-top: 4px solid #1565c0; border-radius: 16px; background: rgba(255,255,255,.97); backdrop-filter: blur(4px); }
+.map-state-overlay .state-panel .card-heading,
+.map-state-overlay .state-panel .stat-grid,
+.map-state-overlay .state-panel .meta-row,
+.map-state-overlay .state-panel .mini-list,
+.map-state-overlay .state-panel .action-row { padding-left: 18px; padding-right: 18px; }
+.map-state-overlay .state-panel .level-banner { margin: 0 18px 16px; }
+.map-layout.map-layout-full .map-canvas { height: min(76vh, 860px); min-height: 560px; }
 .map-sidebar { display: grid; gap: 20px; }
 
 /* Summary cards */

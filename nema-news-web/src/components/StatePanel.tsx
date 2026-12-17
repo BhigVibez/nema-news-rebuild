@@ -5,14 +5,15 @@ interface StatePanelProps {
   state?: StateStatus;
   hazards: HazardEvent[];
   onClose: () => void;
+  variant?: 'card' | 'overlay';
 }
 
-export function StatePanel({ state, hazards, onClose }: StatePanelProps) {
+export function StatePanel({ state, hazards, onClose, variant = 'card' }: StatePanelProps) {
   if (!state) {
     return (
-      <section className="side-card state-panel empty">
+      <section className={`side-card state-panel empty ${variant === 'overlay' ? 'state-panel-overlay' : ''}`}>
         <h2>State detail</h2>
-        <p className="muted">Select a state on the map or in the table to see its conditions.</p>
+        <p className="muted">Select a state on the map to see its conditions.</p>
       </section>
     );
   }
@@ -20,7 +21,7 @@ export function StatePanel({ state, hazards, onClose }: StatePanelProps) {
   const stateHazards = hazards.filter((hazard) => hazard.state === state.name);
 
   return (
-    <section className="side-card state-panel">
+    <section className={`side-card state-panel ${variant === 'overlay' ? 'state-panel-overlay' : ''}`}>
       <div className="card-heading">
         <div>
           <p className="eyebrow">Selected state</p>

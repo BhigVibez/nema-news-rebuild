@@ -4,6 +4,7 @@ import type { FeatureCollection, Geometry } from 'geojson';
 import geoData from '../data/nigeria-states.geo.json';
 import type { AlertLevel, HazardEvent, StateStatus } from '../types';
 import { levelLabel, normaliseStateName } from '../utils';
+import { StatePanel } from './StatePanel';
 
 const GEO = geoData as unknown as FeatureCollection<Geometry, { shapeName?: string }>;
 
@@ -17,14 +18,16 @@ interface HazardMapProps {
   states: StateStatus[];
   hazards: HazardEvent[];
   selectedState: string | null;
+  selected?: StateStatus;
   onSelectState: (name: string) => void;
+  onCloseState: () => void;
 }
 
 function featureName(feature?: { properties?: { shapeName?: string } }): string {
   return normaliseStateName(feature?.properties?.shapeName ?? 'Unknown');
 }
 
-export function HazardMap({ states, hazards, selectedState, onSelectState }: HazardMapProps) {
+export function HazardMap({ states, hazards, selectedState, selected, onSelectState, onCloseState }: HazardMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const geoRef = useRef<L.GeoJSON | null>(null);
@@ -128,10 +131,15 @@ export function HazardMap({ states, hazards, selectedState, onSelectState }: Haz
       </div>
       <div className="map-stage">
         <div className="map-canvas" ref={containerRef} aria-label="Interactive map of Nigeria" />
-        <div className="map-floating-note">Click a state for details</div>
+        {!selected && <div className="map-floating-note">Click a state for details</div>}
+        {selected && (
+          <div className="map-state-overlay" aria-label="Selected state details">
+            <StatePanel state={selected} hazards={hazards} onClose={onCloseState} variant="overlay" />
+          </div>
+        )}
       </div>
       <p className="map-note">
-Nigeria state boundaries. Base map © OpenStreetMap contributors. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal).
+Nigeria state boundaries. Base map &copy; OpenStreetMap contributors. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal).
       </p>
     </div>
   );

@@ -12,6 +12,7 @@ export interface HazardProfile {
   icon: string;
   image: string;
   imageAlt: string;
+  // Source details are kept for licence records only; they are not shown in the UI.
   imageSource: string;
   imageSourceUrl: string;
   description: string;
@@ -125,9 +126,9 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     label: 'Building collapse',
     icon: '???',
     image: '/hazards/building-collapse.jpg',
-    imageAlt: 'Collapsed building rubble at a site in Port Harcourt, Nigeria',
-    imageSource: 'Wikimedia Commons (Aborisadeadetona)',
-    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:2026_Port_Harcourt_building_collapse_01.jpg',
+    imageAlt: 'Collapsed building after the 2020 Aegean Sea earthquake',
+    imageSource: 'Wikimedia Commons (Oğulcan Bakiler, VOA)',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:2020_Aegean_Sea_earthquake_collapsed_building.jpg',
     description: 'Structural failure of buildings under construction or in use.',
     forecast: 'Heavy rain, poor construction, or weak structures can increase collapse risk. Nearby buildings and roads may be affected during rescue operations.',
     impact: 'Deaths or injuries, trapped people, blocked roads, damaged nearby property, and displacement of residents.',

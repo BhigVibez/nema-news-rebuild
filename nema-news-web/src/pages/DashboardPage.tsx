@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HazardMap } from '../components/HazardMap';
-import { StatePanel } from '../components/StatePanel';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot, HazardEvent, StateStatus } from '../types';
 import { levelLabel } from '../utils';
@@ -107,9 +106,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
                 <Link className="text-button" to={`/forecast/${active.slug}`}>
                   View full impact forecast →
                 </Link>
-                <a className="hazard-photo-credit" href={active.imageSourceUrl} target="_blank" rel="noreferrer">
-                  Photo: {active.imageSource}
-                </a>
               </div>
             </div>
           </div>
@@ -121,11 +117,8 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
 
       {feed.notice && <div className="notice-banner" role="status"><strong>Status:</strong> {feed.notice}</div>}
 
-      <section className="map-layout" id="map">
-        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} onSelectState={onSelectState} />
-        <div className="map-sidebar">
-          <StatePanel state={selected} hazards={feed.hazards} onClose={onCloseState} />
-        </div>
+      <section className="map-layout map-layout-full" id="map">
+        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} selected={selected} onSelectState={onSelectState} onCloseState={onCloseState} />
       </section>
 
       <section className="section-block">
