@@ -19,6 +19,7 @@ export interface HazardProfile {
   forecast: string;
   impact: string;
   action: string;
+  steps: string[];
   partners: string[];
   trigger: string;
 }
@@ -37,6 +38,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'River levels may rise further where rainfall continues. Low-lying roads, markets and riverbank communities are most exposed.',
     impact: 'Possible displacement, road closures, damaged homes and farms, and polluted water sources. Expect disruption to travel and school attendance.',
     action: 'Move to higher ground, avoid flooded roads, and follow local evacuation guidance.',
+    steps: [
+      'Move to higher ground before water reaches your home; take documents, medicine and a charged phone.',
+      'Do not walk or drive through flooded roads or bridges; turn back and take another route.',
+      'Keep away from drains and electrical poles, and treat water as unsafe until authorities say it is safe.',
+    ],
     partners: ['NIHSA', 'NiMet', 'NEMA', 'State SEMA'],
     trigger: 'River level or rainfall threshold crossed',
   },
@@ -53,6 +59,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'Tension may affect access to roads, markets and safe routes. New displacement may be reported if incidents continue.',
     impact: 'Restricted movement, loss of access to services, protection risks for vulnerable people, and pressure on host communities.',
     action: 'Avoid affected areas, follow official safety guidance, and use designated safe routes.',
+    steps: [
+      'Avoid the affected area and do not gather to watch; use the routes advised by local authorities.',
+      'Keep identity documents and family contact details ready, and agree a safe meeting point.',
+      'Follow security and humanitarian teams, and do not return home until it is declared safe.',
+    ],
     partners: ['NEMA', 'Security agencies', 'Humanitarian partners'],
     trigger: 'Area-of-interest incident report',
   },
@@ -69,6 +80,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'Dry conditions and dense settlements can allow fire to spread quickly. Smoke may affect nearby communities.',
     impact: 'Loss of life or property, smoke inhalation, displacement, and disruption to markets and local commerce.',
     action: 'Keep exit routes clear, report fire early, and move away from smoke and flames.',
+    steps: [
+      'Raise the alarm and call the fire service immediately; give the exact location.',
+      'Leave by the nearest safe exit and help children, older people or neighbours if you can do so safely.',
+      'Stay upwind and away from smoke; do not re-enter until the fire service clears the building.',
+    ],
     partners: ['Fire Service', 'NEMA', 'Health agencies'],
     trigger: 'Fire incident report',
   },
@@ -85,6 +101,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'High-risk corridors may see secondary crashes if warning signs and traffic control are not put in place quickly.',
     impact: 'Casualties, blocked routes, delayed emergency response, and disruption to goods and commuter movement.',
     action: 'Use safe routes, obey traffic control, and give emergency responders clear access.',
+    steps: [
+      'Slow down, keep a safe distance and follow police or FRSC control at the scene.',
+      'Move to a safe place, switch on hazard lights and place a warning triangle if it is safe.',
+      'Call emergency services with the location; do not move injured people unless there is immediate danger.',
+    ],
     partners: ['FRSC', 'NEMA', 'Health agencies'],
     trigger: 'Crash hotspot or major incident report',
   },
@@ -101,6 +122,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'Strong currents, poor visibility and overloaded vessels increase the risk of further incidents on river routes.',
     impact: 'Drowning or missing persons, disrupted river transport, and delayed delivery of goods and passengers.',
     action: 'Avoid unsafe crossings, use registered boats, and wear life jackets.',
+    steps: [
+      'Do not board overloaded boats or cross in strong current, heavy rain or poor visibility.',
+      'Wear a life jacket and check the boat has enough fuel and a working way to call for help.',
+      'If the boat capsizes, stay with it if safe, signal for help and assist others only if you can.',
+    ],
     partners: ['NIHSA', 'NIMASA', 'NEMA'],
     trigger: 'Boat incident or unsafe water-condition report',
   },
@@ -117,6 +143,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'Short bursts of heavy rain and wind gusts may affect drainage, roofs and road visibility.',
     impact: 'Fallen trees, roof damage, drainage blockage, power disruption and unsafe travel conditions.',
     action: 'Secure loose property, avoid exposed roads, and stay alert to weather updates.',
+    steps: [
+      'Secure roofing sheets, loose objects and drainage around your home before heavy rain.',
+      'Avoid exposed roads, fallen trees and power lines during windstorms.',
+      'Keep a charged phone or battery radio for weather updates and warnings.',
+    ],
     partners: ['NiMet', 'NASRDA', 'NEMA'],
     trigger: 'Rainfall or wind threshold alert',
   },
@@ -133,6 +164,11 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     forecast: 'Heavy rain, poor construction, or weak structures can increase collapse risk. Nearby buildings and roads may be affected during rescue operations.',
     impact: 'Deaths or injuries, trapped people, blocked roads, damaged nearby property, and displacement of residents.',
     action: 'Stay away from the collapsed area, report trapped persons to emergency services, and do not enter damaged buildings until cleared.',
+    steps: [
+      'Stay well away from the collapsed structure and any damaged nearby buildings; do not enter.',
+      'Call NEMA, the fire service and police with the exact location, and report anyone trapped.',
+      'Keep onlookers back and do not use heavy machinery unless rescue teams direct it.',
+    ],
     partners: ['NEMA', 'State SEMA', 'Fire Service', 'Police', 'Health agencies'],
     trigger: 'Building collapse incident report',
   },

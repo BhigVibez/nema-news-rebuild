@@ -697,6 +697,35 @@ tbody tr { cursor: pointer; }
 .leaflet-bar { border: 1px solid #cfe0d8 !important; box-shadow: 0 6px 16px rgba(10,40,28,.1) !important; border-radius: 10px !important; overflow: hidden; }
 .leaflet-control-attribution { background: rgba(255,255,255,.88) !important; backdrop-filter: blur(4px); margin: 8px !important; border-radius: 8px; padding: 2px 8px !important; color: #5f716b !important; }
 
+/* Actionable alerts: what to do for each hazard */
+.alert-action-grid, .hazard-action-grid { display: grid; gap: 16px; }
+.alert-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 22px 6px; }
+.hazard-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.alert-action-card, .hazard-action-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.alert-action-card { box-shadow: 0 6px 16px rgba(10,40,28,.05); }
+.hazard-action-card { border-top: 4px solid #008751; background: linear-gradient(180deg,#fff,#fbfefd); }
+.alert-action-head, .hazard-action-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.alert-action-place { font-size: 11px; font-weight: 800; color: #45605a; text-transform: uppercase; letter-spacing: .05em; }
+.alert-action-card h3, .hazard-action-card h3 { margin: 0; font-size: 17px; color: #122b23; }
+.alert-action-source { margin: 0; font-size: 12px; color: #6b7c76; }
+.alert-action-do {
+  margin: 0; padding: 10px 12px; border-left: 3px solid #008751; border-radius: 0 8px 8px 0;
+  background: #f3faf7; color: #24483f; font-size: 13px; line-height: 1.6;
+}
+.hazard-action-desc { margin: 0; font-size: 13px; line-height: 1.6; }
+.hazard-action-card .eyebrow { margin: 4px 0 0; }
+.action-step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.action-step-list li { display: flex; gap: 10px; align-items: flex-start; color: #2c4a42; font-size: 13px; line-height: 1.6; }
+.step-num {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px;
+  background: #e9f7f1; color: #006b43; font-size: 11px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.alert-action-card .text-button, .hazard-action-card .text-button { margin-top: auto; padding: 0; }
+
 /* Responsive */
 @media (max-width: 1120px) {
   .pillar-grid { grid-template-columns: repeat(2, 1fr); }
@@ -717,6 +746,8 @@ tbody tr { cursor: pointer; }
   .hazard-detail-grid { grid-template-columns: 1fr; }
   .hazard-explorer { grid-template-columns: 1fr; }
   .hazard-image-stack { height: 420px; }
+  .alert-action-grid, .hazard-action-grid { grid-template-columns: 1fr; }
+  .alert-action-grid { padding: 16px; }
 }
 @media (max-width: 720px) {
   .header-inner { padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
