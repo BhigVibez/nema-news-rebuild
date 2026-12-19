@@ -189,3 +189,8 @@ export function levelFromRank(rank: number): AlertLevel {
 export function findProfileBySlug(slug?: string): HazardProfile | undefined {
   return HAZARD_PROFILES.find((profile) => profile.slug === slug);
 }
+
+export function findProfileForHazardType(type: HazardEvent['type']): HazardProfile | undefined {
+  if (type === 'Wind') return HAZARD_PROFILES.find((profile) => profile.key === 'Rain');
+  return HAZARD_PROFILES.find((profile) => profile.key === type);
+}

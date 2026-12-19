@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { HAZARD_PROFILES } from '../data/hazardProfiles';
+import { findProfileForHazardType, HAZARD_PROFILES } from '../data/hazardProfiles';
 import type { AlertLevel, FeedSnapshot } from '../types';
 import { levelLabel } from '../utils';
 
@@ -16,6 +16,8 @@ interface ScenarioReport {
   summary: string;
   impact: string;
   action: string;
+  image: string;
+  imageAlt: string;
   origin: 'feed' | 'local';
 }
 
@@ -88,7 +90,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
 
   const feedReports = useMemo<ScenarioReport[]>(
     () => feed.hazards.map((hazard) => {
-      const profile = HAZARD_PROFILES.find((item) => item.key === hazard.type);
+      const profile = findProfileForHazardType(hazard.type);
       return {
         id: hazard.id,
         title: hazard.title,
@@ -100,6 +102,8 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
         summary: hazard.summary,
         impact: profile?.impact ?? 'Impact details are not available in the current feed.',
         action: profile?.action ?? 'Follow local responder guidance.',
+        image: profile?.image ?? '/hazards/severe-weather.jpg',
+        imageAlt: profile?.imageAlt ?? 'Hazard situation in Nigeria',
         origin: 'feed' as const,
       };
     }),
@@ -187,6 +191,8 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
       summary: form.summary.trim() || `${profile.label} scenario recorded for NEMA and NCC coordination.`,
       impact: profile.impact,
       action: profile.action,
+      image: profile.image,
+      imageAlt: profile.imageAlt,
       origin: 'local',
     };
     setLocalReports((current) => [report, ...current]);
@@ -288,12 +294,19 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
                 className={`ncc-report-item ${selected?.id === report.id ? 'active' : ''}`}
                 onClick={() => selectReport(report)}
               >
-                <span className="ncc-report-item-head">
-                  <span className={`status-pill ${report.level}`}>{levelLabel(report.level)}</span>
-                  <span className="ncc-report-scenario">{report.scenario}</span>
+                <span className="ncc-report-item-layout">
+                  <span className="ncc-report-thumb">
+                    <img src={report.image} alt="" loading="lazy" />
+                  </span>
+                  <span className="ncc-report-item-main">
+                    <span className="ncc-report-item-head">
+                      <span className={`status-pill ${report.level}`}>{levelLabel(report.level)}</span>
+                      <span className="ncc-report-scenario">{report.scenario}</span>
+                    </span>
+                    <strong>{report.title}</strong>
+                    <span className="fine-print">{report.state} · {report.source}</span>
+                  </span>
                 </span>
-                <strong>{report.title}</strong>
-                <span className="fine-print">{report.state} · {report.source}</span>
               </button>
             ))}
           </div>
@@ -312,6 +325,10 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
                     </p>
                   </div>
                   <span className={`status-pill ${selected.level}`}>{levelLabel(selected.level)}</span>
+                </div>
+
+                <div className="ncc-report-media">
+                  <img src={selected.image} alt={selected.imageAlt} loading="lazy" />
                 </div>
 
                 <div className="ncc-report-section">

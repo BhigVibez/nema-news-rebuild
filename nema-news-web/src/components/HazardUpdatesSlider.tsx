@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { findProfileForHazardType } from '../data/hazardProfiles';
 import type { HazardEvent } from '../types';
 import { levelLabel } from '../utils';
 
@@ -30,6 +31,7 @@ export function HazardUpdatesSlider({ hazards, onSelectState }: HazardUpdatesSli
   }
 
   const hazard = hazards[index];
+  const profile = findProfileForHazardType(hazard.type);
 
   return (
     <div
@@ -45,24 +47,35 @@ export function HazardUpdatesSlider({ hazards, onSelectState }: HazardUpdatesSli
     >
       <div className="update-viewport" aria-live="polite" aria-atomic="true">
         <article className={`update-slide item-${hazard.level}`} key={hazard.id}>
-          <div className="item-top">
-            <span className={`status-pill ${hazard.level}`}>{levelLabel(hazard.level)}</span>
-            <span className="item-type">{hazard.type}</span>
-            <span className="slider-counter">{index + 1} / {count}</span>
+          <div className="update-slide-media">
+            {profile ? (
+              <img src={profile.image} alt={profile.imageAlt} loading="lazy" />
+            ) : (
+              <span className="update-slide-media-fallback" aria-hidden="true">
+                {hazard.type === 'Wind' ? '🌧️' : '!'}
+              </span>
+            )}
           </div>
-          <h3>{hazard.title}</h3>
-          <p>{hazard.summary}</p>
-          <p className="fine-print">{hazard.state} • {hazard.source} • {hazard.time}</p>
-          <div className="update-slide-actions">
-            <button className="text-button" type="button" onClick={() => onSelectState(hazard.state)}>
-              View on map →
-            </button>
-            <Link
-              className="text-button"
-              to={`/mda/ncc?state=${encodeURIComponent(hazard.state)}&report=${encodeURIComponent(hazard.id)}`}
-            >
-              Send report →
-            </Link>
+          <div className="update-slide-body">
+            <div className="item-top">
+              <span className={`status-pill ${hazard.level}`}>{levelLabel(hazard.level)}</span>
+              <span className="item-type">{profile?.label ?? hazard.type}</span>
+              <span className="slider-counter">{index + 1} / {count}</span>
+            </div>
+            <h3>{hazard.title}</h3>
+            <p>{hazard.summary}</p>
+            <p className="fine-print">{hazard.state} • {hazard.source} • {hazard.time}</p>
+            <div className="update-slide-actions">
+              <button className="text-button" type="button" onClick={() => onSelectState(hazard.state)}>
+                View on map →
+              </button>
+              <Link
+                className="text-button"
+                to={`/mda/ncc?state=${encodeURIComponent(hazard.state)}&report=${encodeURIComponent(hazard.id)}`}
+              >
+                Send report →
+              </Link>
+            </div>
           </div>
         </article>
       </div>
