@@ -22,10 +22,6 @@ export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
     }),
   );
 
-  const actionFor = (type: string) =>
-    HAZARD_PROFILES.find((profile) => profile.key === type)?.action ??
-    'Follow the instructions given by local responders for this area.';
-
   return (
     <>
       <section className="page-intro">
@@ -34,42 +30,6 @@ export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
         <p>
           For every hazard, see what people can do before, during and after an alert — written in plain
           language and linked to the current reports on the map.
-        </p>
-      </section>
-
-      <section className="content-card section-block">
-        <div className="card-heading">
-          <div>
-            <p className="map-kicker">Current reports</p>
-            <h2>What to do now</h2>
-          </div>
-          <span className="count-pill">{feed.hazards.length}</span>
-        </div>
-        {feed.hazards.length === 0 ? (
-          <p className="muted" style={{ padding: 22 }}>
-            No hazard reports in the current feed. The hazard-by-hazard actions below still apply.
-          </p>
-        ) : (
-          <div className="alert-action-grid">
-            {feed.hazards.map((hazard) => (
-              <article className="alert-action-card" key={hazard.id}>
-                <div className="alert-action-head">
-                  <span className={`status-pill ${hazard.level}`}>{levelLabel(hazard.level)}</span>
-                  <span className="alert-action-place">{hazard.state}</span>
-                </div>
-                <h3>{hazard.title}</h3>
-                <p className="alert-action-source">{hazard.source} · {hazard.time}</p>
-                <p className="alert-action-do"><strong>What to do:</strong> {actionFor(hazard.type)}</p>
-                <button className="text-button" type="button" onClick={() => onSelectState(hazard.state)}>
-                  See this state on the map →
-                </button>
-              </article>
-            ))}
-          </div>
-        )}
-        <p className="fine-print">
-          Actions are general reference guidance. Always follow instructions from NEMA, the state SEMA and
-          local responders for the alert in your area.
         </p>
       </section>
 
