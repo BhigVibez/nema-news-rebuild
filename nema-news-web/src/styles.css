@@ -590,6 +590,9 @@ section[id] { scroll-margin-top: 160px; }
 .map-state-overlay .state-panel .mini-list,
 .map-state-overlay .state-panel .action-row { padding-left: 18px; padding-right: 18px; }
 .map-state-overlay .state-panel .level-banner { margin: 0 18px 16px; }
+.map-state-overlay .lga-panel { border-top-color: #008751; }
+.lga-panel-sub { margin: 2px 0 0; font-size: 12px; font-weight: 800; color: #6b7c76; text-transform: uppercase; letter-spacing: .04em; }
+.lga-panel-empty { margin: 0; padding: 6px 0; }
 .map-layout.map-layout-full .map-canvas { height: clamp(420px, 68vh, 780px); }
 .map-sidebar { display: grid; gap: 20px; }
 

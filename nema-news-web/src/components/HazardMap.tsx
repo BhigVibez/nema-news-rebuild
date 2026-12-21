@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import type { FeatureCollection, Geometry } from 'geojson';
 import geoData from '../data/nigeria-states.geo.json';
 import type { AlertLevel, HazardEvent, StateStatus } from '../types';
 import { levelLabel, normaliseStateName } from '../utils';
+import { LgaPanel } from './LgaPanel';
 import { StatePanel } from './StatePanel';
 
 const GEO = geoData as unknown as FeatureCollection<Geometry, { shapeName?: string }>;
@@ -32,6 +33,17 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
   const mapRef = useRef<L.Map | null>(null);
   const geoRef = useRef<L.GeoJSON | null>(null);
   const hazardRef = useRef<L.LayerGroup | null>(null);
+  const [selectedLga, setSelectedLga] = useState<{ name: string; state: string } | null>(null);
+  const activeLgaRef = useRef<L.Path | null>(null);
+  const onSelectStateRef = useRef(onSelectState);
+  const onCloseStateRef = useRef(onCloseState);
+  onSelectStateRef.current = onSelectState;
+  onCloseStateRef.current = onCloseState;
+
+  function clearLgaHighlight() {
+    activeLgaRef.current?.setStyle({ color: '#ffffff', weight: 0.7, opacity: 0.8 });
+    activeLgaRef.current = null;
+  }
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -61,7 +73,11 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
       onEachFeature: (feature, layer) => {
         const name = featureName(feature);
         layer.bindTooltip(name, { sticky: true, direction: 'top' });
-        layer.on('click', () => onSelectState(name));
+        layer.on('click', () => {
+          clearLgaHighlight();
+          setSelectedLga(null);
+          onSelectStateRef.current(name);
+        });
       },
     }).addTo(map);
 
@@ -82,7 +98,16 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
             const lga = feature.properties?.name ?? 'LGA';
             const state = feature.properties?.state ?? '';
             layer.bindTooltip(`${lga} LGA${state ? ` · ${state}` : ''}`, { sticky: true, direction: 'top' });
-            layer.on('click', () => { if (state) onSelectState(state); });
+            layer.on('click', () => {
+              if (!state) return;
+              onCloseStateRef.current();
+              clearLgaHighlight();
+              if (layer instanceof L.Path) {
+                layer.setStyle({ color: '#f58220', weight: 2.2, opacity: 1 });
+                activeLgaRef.current = layer;
+              }
+              setSelectedLga({ name: lga, state });
+            });
           },
         }).addTo(map);
       })
@@ -111,7 +136,7 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
       geoRef.current = null;
       hazardRef.current = null;
     };
-  }, [onSelectState]);
+  }, []);
 
   useEffect(() => {
     const geo = geoRef.current;
@@ -149,10 +174,22 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
           sticky: true,
           direction: 'top',
         })
-        .on('click', () => onSelectState(hazard.state))
+        .on('click', () => {
+          clearLgaHighlight();
+          setSelectedLga(null);
+          onSelectStateRef.current(hazard.state);
+        })
         .addTo(layer);
     });
-  }, [hazards, onSelectState]);
+  }, [hazards]);
+
+  // A state selection elsewhere in the app takes over from the LGA detail.
+  useEffect(() => {
+    if (selectedState) {
+      clearLgaHighlight();
+      setSelectedLga(null);
+    }
+  }, [selectedState]);
 
   return (
     <div className="map-card">
@@ -170,8 +207,25 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
       </div>
       <div className="map-stage">
         <div className="map-canvas" ref={containerRef} aria-label="Interactive map of Nigeria" />
-        {!selected && <div className="map-floating-note">Click a state for details</div>}
-        {selected && (
+        {!selected && !selectedLga && <div className="map-floating-note">Click a state or LGA for details</div>}
+        {selectedLga ? (
+          <div className="map-state-overlay" aria-label="Selected LGA details">
+            <LgaPanel
+              lga={selectedLga}
+              state={states.find((item) => item.name === selectedLga.state)}
+              hazards={hazards}
+              onClose={() => {
+                clearLgaHighlight();
+                setSelectedLga(null);
+              }}
+              onSelectState={(name) => {
+                clearLgaHighlight();
+                setSelectedLga(null);
+                onSelectState(name);
+              }}
+            />
+          </div>
+        ) : selected && (
           <div className="map-state-overlay" aria-label="Selected state details">
             <StatePanel state={selected} hazards={hazards} onClose={onCloseState} variant="overlay" />
           </div>

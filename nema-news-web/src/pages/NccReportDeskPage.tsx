@@ -10,6 +10,7 @@ interface ScenarioReport {
   title: string;
   scenario: string;
   state: string;
+  lga?: string;
   level: AlertLevel;
   source: string;
   time: string;
@@ -30,6 +31,7 @@ interface ReportForm {
   title: string;
   scenario: string;
   state: string;
+  lga: string;
   level: AlertLevel;
   summary: string;
 }
@@ -66,6 +68,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
     title: '',
     scenario: HAZARD_PROFILES[0].label,
     state: searchParams.get('state') ?? '',
+    lga: searchParams.get('lga') ?? '',
     level: 'watch',
     summary: '',
   });
@@ -81,12 +84,18 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
   useEffect(() => {
     const reportParam = searchParams.get('report');
     const stateParam = searchParams.get('state');
+    const lgaParam = searchParams.get('lga');
     if (reportParam) {
       setSelectedId(reportParam);
       setViewOpen(true);
     }
     if (stateParam) {
-      setForm((current) => ({ ...current, state: stateParam }));
+      setForm((current) => ({
+        ...current,
+        state: stateParam,
+        lga: lgaParam ?? current.lga,
+        title: lgaParam ? `${lgaParam} LGA incident report` : current.title,
+      }));
       if (!reportParam) setFormOpen(true);
     }
   }, [searchParams]);
@@ -99,6 +108,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
         title: hazard.title,
         scenario: profile?.label ?? hazard.type,
         state: hazard.state,
+        lga: hazard.lga,
         level: hazard.level,
         source: hazard.source,
         time: hazard.time,
@@ -192,6 +202,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
       title: form.title.trim() || `${profile.label} report — ${form.state || 'Nationwide'}`,
       scenario: profile.label,
       state: form.state.trim() || 'Nationwide',
+      lga: form.lga.trim() || undefined,
       level: form.level,
       source: 'Recorded in the NCC desk',
       time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -206,7 +217,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
     setStatuses((current) => ({ ...current, [report.id]: { recordedAt: now.toISOString() } }));
     setSelectedId(report.id);
     setFormOpen(false);
-    setForm({ title: '', scenario: form.scenario, state: form.state, level: 'watch', summary: '' });
+    setForm({ title: '', scenario: form.scenario, state: form.state, lga: '', level: 'watch', summary: '' });
     setNotice('Incident report recorded locally. You can share or broadcast it now.');
   }
 
@@ -217,6 +228,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
         ...current,
         scenario: report.scenario,
         state: report.state,
+        lga: report.lga ?? '',
         title: `${report.title} — update`,
         summary: report.summary,
       }));
@@ -274,7 +286,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
                   </span>
                   <strong className="ncc-report-card-title">{report.title}</strong>
                   <span className="ncc-report-card-summary">{report.summary}</span>
-                  <span className="fine-print">{report.state} · {report.time} · {report.source}</span>
+                  <span className="fine-print">{report.state}{report.lga ? ` · ${report.lga} LGA` : ''} · {report.time} · {report.source}</span>
                 </span>
               </button>
               <div className="ncc-report-card-actions">
@@ -296,7 +308,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
               <div>
                 <p className="map-kicker">Incident report</p>
                 <h2>{selected.title}</h2>
-                <p className="fine-print">{selected.scenario} · {selected.state} · {selected.time} · {selected.source}</p>
+                <p className="fine-print">{selected.scenario} · {selected.state}{selected.lga ? ` · ${selected.lga} LGA` : ''} · {selected.time} · {selected.source}</p>
               </div>
               <div className="ncc-modal-head-side">
                 <span className={`status-pill ${selected.level}`}>{levelLabel(selected.level)}</span>
@@ -363,6 +375,10 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
               <label>
                 State or area
                 <input value={form.state} onChange={(event) => setForm({ ...form, state: event.target.value })} placeholder="e.g. Rivers" />
+              </label>
+              <label>
+                LGA (optional)
+                <input value={form.lga} onChange={(event) => setForm({ ...form, lga: event.target.value })} placeholder="e.g. Port Harcourt" />
               </label>
               <label>
                 Level
