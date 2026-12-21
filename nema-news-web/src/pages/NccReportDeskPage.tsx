@@ -243,19 +243,8 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
 
 
       <section className="content-card section-block">
-        <div className="section-head ncc-list-head">
-          <div>
-            <p className="eyebrow dark">Scenario reports</p>
-            <h2>Disaster and incident reports</h2>
-            <p className="muted">View a report, share it, record an update, or log a broadcast.</p>
-          </div>
-          <div className="ncc-head-actions">
-            <span className="count-pill">{reports.length} reports</span>
-            <button className="button-link" type="button" onClick={openForm}>+ Record report</button>
-          </div>
-        </div>
-
-        <div className="filter-row" aria-label="Filter reports by scenario">
+        <div className="ncc-list-toolbar">
+          <div className="filter-row" aria-label="Filter reports by scenario">
           {['All', ...scenarios].map((scenario) => (
             <button
               key={scenario}
@@ -266,6 +255,8 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
               {scenario}
             </button>
           ))}
+          </div>
+          <button className="button-link ncc-record-button" type="button" onClick={openForm}>+ Record report</button>
         </div>
 
         <div className="ncc-report-grid" aria-label="Available reports">

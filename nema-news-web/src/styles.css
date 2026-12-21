@@ -782,8 +782,9 @@ tbody tr { cursor: pointer; }
   width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 14px;
   padding: 8px; border: 1px solid rgba(255,255,255,.35); flex: 0 0 auto;
 }
-.ncc-list-head { align-items: flex-start; }
-.ncc-head-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ncc-list-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ncc-list-toolbar .filter-row { margin: 0; flex: 1; }
+.ncc-record-button { white-space: nowrap; }
 .coord-note { border-top: 1px solid #e3ece8; margin-top: 18px !important; padding-top: 14px; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .filter-chip {
