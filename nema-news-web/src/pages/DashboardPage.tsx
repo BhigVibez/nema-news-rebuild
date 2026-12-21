@@ -68,7 +68,10 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
               >
                 <span className="hazard-list-index">{String(index + 1).padStart(2, '0')}</span>
                 <span className="hazard-list-name">{item.label}</span>
-                <span className={`hazard-list-level level-${item.level}`}>{levelLabel(item.level)}</span>
+                <span className={`hazard-list-level level-${item.level}`} key={item.level}>
+                  <i className={`dot ${item.level}`} aria-hidden="true" />
+                  {levelLabel(item.level)}
+                </span>
                 <img className="hazard-list-mobile-image" src={item.image} alt="" />
                 <span className="hazard-list-arrow" aria-hidden="true">→</span>
               </Link>
