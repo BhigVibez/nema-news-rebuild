@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { AgencyPanel } from '../components/AgencyPanel';
 import { ConflictPanel } from '../components/ConflictPanel';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot } from '../types';
@@ -66,21 +65,6 @@ export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section className="map-layout">
-        <div className="content-card" style={{ padding: 0 }}>
-          <AgencyPanel flows={feed.flows} states={feed.states} live={feed.live} />
-        </div>
-        <div className="map-sidebar">
-          <div className="side-card" style={{ padding: 18 }}>
-            <h2 style={{ marginTop: 0, fontSize: 18 }}>How alerts reach people</h2>
-            <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
-              NEMA approves the message. NCC and partner channels help deliver it. State teams and
-              local responders use the same alert to support communities at risk.
-            </p>
-          </div>
         </div>
       </section>
 
