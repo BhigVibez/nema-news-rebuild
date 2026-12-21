@@ -359,8 +359,6 @@ section[id] { scroll-margin-top: 160px; }
   letter-spacing:-0.03em; color:#142a24;
 }
 .hazard-severity-copy { margin:8px 0 0; color:var(--muted); font-size:15px; line-height:1.6; max-width:760px; }
-.hazard-severity-summary { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex:0 0 auto; }
-.hazard-severity-note { font-size:12px; color:#6a7b75; white-space:nowrap; }
 .hazard-severity-grid {
   display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;
   position:relative; z-index:1;
@@ -560,7 +558,11 @@ section[id] { scroll-margin-top: 160px; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #5f716b; font-weight: 700; }
 .map-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .map-stage { position: relative; }
-.map-canvas { height: min(72vh, 760px); min-height: 520px; width: 100%; background: #e7efec; }
+.map-canvas {
+  height: clamp(380px, 64vh, 720px); width: 100%;
+  background: radial-gradient(ellipse at 50% 42%, #f6fbf9 0%, #e9f3ee 62%, #dfece6 100%);
+}
+.map-canvas .leaflet-overlay-pane svg { filter: drop-shadow(0 12px 20px rgba(10, 60, 40, .18)); }
 .map-floating-note {
   position: absolute; left: 18px; bottom: 18px; z-index: 500;
   background: rgba(255,255,255,0.96); border: 1px solid #d8e6e0; color: #34524a;
@@ -580,7 +582,7 @@ section[id] { scroll-margin-top: 160px; }
 .map-state-overlay .state-panel .mini-list,
 .map-state-overlay .state-panel .action-row { padding-left: 18px; padding-right: 18px; }
 .map-state-overlay .state-panel .level-banner { margin: 0 18px 16px; }
-.map-layout.map-layout-full .map-canvas { height: min(76vh, 860px); min-height: 560px; }
+.map-layout.map-layout-full .map-canvas { height: clamp(420px, 68vh, 780px); }
 .map-sidebar { display: grid; gap: 20px; }
 
 /* Summary cards */
@@ -696,7 +698,7 @@ tbody tr { cursor: pointer; }
 .loading-screen p { margin: 0; color: var(--muted); }
 
 /* Leaflet */
-.leaflet-container { font-family: inherit; z-index: 1; background: #e7efec; }
+.leaflet-container { font-family: inherit; z-index: 1; background: transparent; }
 .leaflet-tooltip { font-size: 12px; font-weight: 700; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.08); padding: 7px 10px; border: 1px solid #d8e4df; color: #203330; }
 .leaflet-control-zoom a { color: #1e5f49 !important; border-bottom-color: #d8e4df !important; }
 .leaflet-bar { border: 1px solid #cfe0d8 !important; box-shadow: 0 6px 16px rgba(10,40,28,.1) !important; border-radius: 10px !important; overflow: hidden; }
@@ -851,7 +853,7 @@ tbody tr { cursor: pointer; }
   .map-sidebar { grid-template-columns: 1fr 1fr; }
   .hero { grid-template-columns: 1fr; align-items: start; }
   .hero-snapshot { width: 100%; }
-  .map-canvas { height: min(60vh, 620px); min-height: 420px; }
+  .map-canvas { height: clamp(340px, 58vh, 600px); }
   .top-agencies { gap: 6px; padding: 5px 6px; }
   .top-agency { min-width: 56px; padding: 5px; }
   .top-agency-logo-wrap { width: 30px; height: 30px; }
@@ -891,7 +893,6 @@ tbody tr { cursor: pointer; }
   .header-subline { padding: 0 16px 10px; }
   .hazard-severity-hero { padding: 20px; border-radius: 20px; }
   .hazard-severity-head { flex-direction: column; align-items: flex-start; }
-  .hazard-severity-summary { align-items: flex-start; }
   .hazard-severity-grid { grid-template-columns: 1fr; }
   .hazard-list-row { grid-template-columns: 64px minmax(0,1fr) auto 18px; gap:10px; padding:14px 0; }
   .hazard-list-index, .hazard-list-level { display: none; }
@@ -914,7 +915,7 @@ tbody tr { cursor: pointer; }
   .hero-copy { font-size: 15px; }
   .hero-counts { width: 100%; justify-content: space-between; }
   .hero-counts > div { flex: 1; min-width: 0; padding: 14px 10px; }
-  .map-canvas { height: 58vh; min-height: 360px; }
+  .map-canvas { height: clamp(300px, 54vh, 520px); }
   .map-toolbar, .card-heading { flex-direction: column; align-items: flex-start; padding: 18px; }
   .map-note, .fine-print, .notice-list, .stat-grid, .meta-row, .mini-list, .action-row, .harmony-row, .item-grid { padding-left: 18px; padding-right: 18px; }
   .level-banner { margin-left: 18px; margin-right: 18px; }
@@ -926,7 +927,7 @@ tbody tr { cursor: pointer; }
   .stat-grid { grid-template-columns: 1fr; }
   .hero-counts { grid-template-columns: 1fr 1fr; }
   .hero-counts strong { font-size: 24px; }
-  .map-canvas { height: 56vh; min-height: 320px; }
+  .map-canvas { height: clamp(280px, 52vh, 460px); }
   .brand-mark { width: 44px; height: 44px; }
   .header-actions { width: 100%; justify-content: space-between; }
   .header-cta, .refresh-button { flex: 1; justify-content: center; }

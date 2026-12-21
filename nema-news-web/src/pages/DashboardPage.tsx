@@ -52,12 +52,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
               Hover over a hazard to see its image and impact details. Open it for the full forecast.
             </p>
           </div>
-          <div className="hazard-severity-summary">
-            <span className={`status-pill ${hazardTypeRows[0].level}`}>Highest: {hazardTypeRows[0].label}</span>
-            <span className="hazard-severity-note">
-              {feed.live ? 'Live feed connected' : 'Reference data shown'}
-            </span>
-          </div>
         </div>
 
         <div className="hazard-explorer">

@@ -39,13 +39,10 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
     const map = L.map(containerRef.current, {
       zoomControl: true,
       scrollWheelZoom: true,
-      attributionControl: true,
-    }).setView([9.082, 8.675], 6);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 18,
-    }).addTo(map);
+      attributionControl: false,
+      zoomSnap: 0,
+      zoomDelta: 0.5,
+    });
 
     const geo = L.geoJSON(GEO, {
       style: (feature) => ({
@@ -61,13 +58,25 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
       },
     }).addTo(map);
 
+    // Show Nigeria alone: fit the view to the national boundary.
+    const bounds = geo.getBounds();
+    map.fitBounds(bounds, { padding: [16, 16] });
+
     const hazardLayer = L.layerGroup().addTo(map);
+
+    // Keep the Nigeria cut-out fitted whenever the container size changes.
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({ pan: false });
+      map.fitBounds(bounds, { padding: [16, 16] });
+    });
+    observer.observe(containerRef.current);
 
     mapRef.current = map;
     geoRef.current = geo;
     hazardRef.current = hazardLayer;
 
     return () => {
+      observer.disconnect();
       map.remove();
       mapRef.current = null;
       geoRef.current = null;
@@ -139,7 +148,7 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
         )}
       </div>
       <p className="map-note">
-Nigeria state boundaries. Base map &copy; OpenStreetMap contributors. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal).
+Nigeria state boundaries only. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal). Drag and zoom to explore the country.
       </p>
     </div>
   );
