@@ -101,7 +101,7 @@ export const demoHazards: HazardEvent[] = [
     id: 'ref-h-3',
     title: 'Heavy rainfall expected',
     state: 'Lagos',
-    level: 'warning',
+    level: 'normal',
     type: 'Rain',
     lat: 6.52,
     lng: 3.38,
@@ -113,7 +113,7 @@ export const demoHazards: HazardEvent[] = [
     id: 'ref-h-4',
     title: 'Security incident area',
     state: 'Borno',
-    level: 'watch',
+    level: 'warning',
     type: 'Conflict',
     lat: 11.83,
     lng: 13.16,
@@ -137,7 +137,7 @@ export const demoHazards: HazardEvent[] = [
     id: 'ref-h-6',
     title: 'Major road traffic crash hotspot',
     state: 'Federal Capital Territory',
-    level: 'warning',
+    level: 'normal',
     type: 'RoadCrash',
     lat: 9.06,
     lng: 7.49,
@@ -213,7 +213,7 @@ export const demoFlows: AgencyFlow[] = [
 export const demoNotifications = [
   'Benue river-bank flood risk is marked Warning.',
   'Boat hazard marker shown on the Niger river route.',
-  'Lagos heavy-rain forecast is marked Warning.',
+  'Lagos heavy-rain forecast is marked Normal.',
   'Conflict marker shown for an area of interest in Borno.',
 ];
 
