@@ -2,8 +2,18 @@ import type { AlertLevel, HazardEvent } from '../types';
 
 export type HazardTypeKey = Extract<
   HazardEvent['type'],
-  'Flood' | 'Conflict' | 'Fire' | 'RoadCrash' | 'Boat' | 'Rain' | 'BuildingCollapse'
+  'Flood' | 'Conflict' | 'Fire' | 'RoadCrash' | 'Boat' | 'Rain' | 'BuildingCollapse' | 'Landslide' | 'Erosion'
 >;
+
+export interface ImpactEstimate {
+  peopleAtRisk: number;
+  deaths: number;
+  injured: number;
+  displaced: number;
+  properties: number;
+  farmlandHa: number;
+  economicLossM: number;
+}
 
 export interface HazardProfile {
   key: HazardTypeKey;
@@ -22,6 +32,10 @@ export interface HazardProfile {
   steps: string[];
   partners: string[];
   trigger: string;
+  // Illustrative planning figures for a warning-level event, scaled by alert level.
+  impactEstimate: ImpactEstimate;
+  // What emergency response officers should do when this hazard occurs.
+  officerSteps: string[];
 }
 
 export const HAZARD_PROFILES: HazardProfile[] = [
@@ -45,6 +59,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['NIHSA', 'NiMet', 'NEMA', 'State SEMA'],
     trigger: 'River level or rainfall threshold crossed',
+    impactEstimate: { peopleAtRisk: 120000, deaths: 16, injured: 210, displaced: 28000, properties: 4200, farmlandHa: 8600, economicLossM: 3200 },
+    officerSteps: [
+      'Verify the alert with NIHSA river readings and the State SEMA before deploying teams.',
+      'Pre-position boats, life jackets, ropes and medical kits; agree evacuation routes and assembly points.',
+      'Coordinate evacuation of low-lying communities with SEMA, police, fire service and health teams.',
+      'Track displaced people, water levels and access roads; send verified updates to the NCC desk for broadcast.',
+      'After the water recedes, inspect damaged homes and clear routes only when they are declared safe.',
+    ],
   },
   {
     key: 'Conflict',
@@ -66,6 +88,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['NEMA', 'Security agencies', 'Humanitarian partners'],
     trigger: 'Area-of-interest incident report',
+    impactEstimate: { peopleAtRisk: 65000, deaths: 14, injured: 45, displaced: 22000, properties: 850, farmlandHa: 300, economicLossM: 1400 },
+    officerSteps: [
+      'Get security clearance and coordinate with police or NSCDC before entering the affected area.',
+      'Agree safe access corridors and a staging point with security and humanitarian partners.',
+      'Support evacuation and first aid for people at risk, prioritising children, older people and people with disabilities.',
+      'Stay neutral and protect vulnerable groups; never enter without an escort.',
+      'Debrief with all partners and hand over to IDP and protection teams.',
+    ],
   },
   {
     key: 'Fire',
@@ -87,6 +117,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['Fire Service', 'NEMA', 'Health agencies'],
     trigger: 'Fire incident report',
+    impactEstimate: { peopleAtRisk: 12000, deaths: 5, injured: 32, displaced: 1800, properties: 480, farmlandHa: 10, economicLossM: 750 },
+    officerSteps: [
+      'Confirm the location and the fire-service response; keep the access road clear for fire tenders.',
+      'Establish a cordon and evacuate nearby buildings, checking for trapped people.',
+      'Coordinate with the fire service, FRSC, police and ambulance teams.',
+      'Support shelter and first aid for displaced residents.',
+      'Log the incident, casualties and property damage after the fire is out.',
+    ],
   },
   {
     key: 'RoadCrash',
@@ -108,6 +146,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['FRSC', 'NEMA', 'Health agencies'],
     trigger: 'Crash hotspot or major incident report',
+    impactEstimate: { peopleAtRisk: 4000, deaths: 8, injured: 48, displaced: 0, properties: 26, farmlandHa: 0, economicLossM: 260 },
+    officerSteps: [
+      'Secure the scene and coordinate with FRSC, police and ambulance services.',
+      'Set up traffic control to prevent secondary crashes.',
+      'Support triage and casualty transport to the nearest hospitals.',
+      'Clear the route only after the police release the scene.',
+      'Report the crash location, injuries and response times.',
+    ],
   },
   {
     key: 'Boat',
@@ -129,6 +175,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['NIHSA', 'NIMASA', 'NEMA'],
     trigger: 'Boat incident or unsafe water-condition report',
+    impactEstimate: { peopleAtRisk: 800, deaths: 6, injured: 9, displaced: 0, properties: 2, farmlandHa: 0, economicLossM: 90 },
+    officerSteps: [
+      'Confirm the last known boat position with local boat operators and NIMASA or NIHSA.',
+      'Deploy rescue boats with life jackets, ropes and diving support if available.',
+      'Set up a family information point and record missing persons.',
+      'Share search updates with the NCC desk for broadcast to river communities.',
+      'Review the crossing after the rescue and report unsafe operators.',
+    ],
   },
   {
     key: 'Rain',
@@ -150,6 +204,14 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['NiMet', 'NASRDA', 'NEMA'],
     trigger: 'Rainfall or wind threshold alert',
+    impactEstimate: { peopleAtRisk: 55000, deaths: 4, injured: 80, displaced: 5200, properties: 1600, farmlandHa: 1100, economicLossM: 640 },
+    officerSteps: [
+      'Monitor NiMet warnings and pre-position teams before the storm arrives.',
+      'Clear drains and secure loose roofing on public buildings where it is safe.',
+      'Respond to fallen trees, power lines and roof collapses with the fire service and utility teams.',
+      'Advise the public through NCC channels and close roads where lines are down.',
+      'Survey the damage and report to NEMA headquarters after the storm.',
+    ],
   },
   {
     key: 'BuildingCollapse',
@@ -171,6 +233,72 @@ export const HAZARD_PROFILES: HazardProfile[] = [
     ],
     partners: ['NEMA', 'State SEMA', 'Fire Service', 'Police', 'Health agencies'],
     trigger: 'Building collapse incident report',
+    impactEstimate: { peopleAtRisk: 450, deaths: 7, injured: 22, displaced: 110, properties: 10, farmlandHa: 0, economicLossM: 300 },
+    officerSteps: [
+      'Confirm the scene and call out urban search and rescue, fire service, police and ambulance teams.',
+      'Establish a perimeter and keep an access route open for heavy equipment and casualties.',
+      'Assess structural stability with engineers before rescuers enter.',
+      'Coordinate triage, casualty evacuation and a family information point.',
+      'Do not allow re-entry until the building is declared safe.',
+    ],
+  },
+  {
+    key: 'Landslide',
+    slug: 'landslide',
+    label: 'Landslide',
+    icon: '⛰️',
+    image: '/hazards/landslide.jpg',
+    imageAlt: 'Rockslide on a hillside in Nigeria',
+    imageSource: 'Wikimedia Commons (Bembety)',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Rockslides_in_Nigeria.jpg',
+    description: 'Slope failure, rockfalls and mudslides after heavy rain.',
+    forecast: 'Saturated slopes and steep terrain may fail further after heavy rain. Roads, homes and farms below the slope are most exposed.',
+    impact: 'People buried or injured, blocked roads, destroyed homes and farms, and communities cut off from rescue routes.',
+    action: 'Move away from the foot of slopes, avoid the affected road, and follow evacuation instructions.',
+    steps: [
+      'Move away from the base of the slope and from cracks, leaning trees or new springs of water.',
+      'Do not cross the affected road or enter the debris; call emergency services with the exact location.',
+      'Listen for official all-clear advice before returning, as further movement is possible.',
+    ],
+    partners: ['NEMA', 'State SEMA', 'Geological Survey', 'NiMet'],
+    trigger: 'Slope movement or rockfall incident report',
+    impactEstimate: { peopleAtRisk: 25000, deaths: 10, injured: 35, displaced: 4000, properties: 420, farmlandHa: 250, economicLossM: 520 },
+    officerSteps: [
+      'Assess slope stability with geologists before allowing rescuers near the debris.',
+      'Evacuate downslope homes and close the affected road or route.',
+      'Deploy search and rescue with digging tools, drones or dogs where available.',
+      'Coordinate with SEMA, police, health teams and community volunteers.',
+      'Monitor for further movement before allowing people to return.',
+    ],
+  },
+  {
+    key: 'Erosion',
+    slug: 'erosion',
+    label: 'Erosion',
+    icon: '🪨',
+    image: '/hazards/erosion.jpg',
+    imageAlt: 'Gully erosion in Alor-Uno, Nsukka, Enugu State, Nigeria',
+    imageSource: 'Wikimedia Commons (Baruch Omale)',
+    imageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Gully_erosion_in_Alor-Uno,_Nsukka,_Enugu_state_-_Nigeria.jpg',
+    description: 'Gully, coastal and riverbank erosion threatening homes and roads.',
+    forecast: 'Heavy rain and uncontrolled runoff may widen gullies and undercut roads, homes and farmland. Coastal and riverbank communities face steady land loss.',
+    impact: 'Loss of homes, farmland and roads, displacement of households, and damage to water and power lines.',
+    action: 'Keep away from the gully edge, do not build or farm on the verge, and report new cracks or collapses.',
+    steps: [
+      'Stay back from the gully edge and any cracks in the ground or walls; they can collapse without warning.',
+      'Do not build, dump waste or farm on the verge; report new erosion to the local government and SEMA.',
+      'Support drainage controls and follow any relocation advice for homes at risk.',
+    ],
+    partners: ['NEMA', 'State SEMA', 'Ministry of Environment', 'NiMet'],
+    trigger: 'Gully or coastal erosion risk report',
+    impactEstimate: { peopleAtRisk: 40000, deaths: 2, injured: 10, displaced: 3500, properties: 600, farmlandHa: 900, economicLossM: 480 },
+    officerSteps: [
+      'Assess the gully or coastline with engineers and the State SEMA.',
+      'Evacuate homes at the edge and mark danger zones with barriers and signs.',
+      'Coordinate drainage and road diversion with local government works teams.',
+      'Document affected homes, farmland and access roads for relief planning.',
+      'Hand over to longer-term erosion control and resettlement programmes.',
+    ],
   },
 ];
 
@@ -193,4 +321,35 @@ export function findProfileBySlug(slug?: string): HazardProfile | undefined {
 export function findProfileForHazardType(type: HazardEvent['type']): HazardProfile | undefined {
   if (type === 'Wind') return HAZARD_PROFILES.find((profile) => profile.key === 'Rain');
   return HAZARD_PROFILES.find((profile) => profile.key === type);
+}
+
+const LEVEL_IMPACT_FACTOR: Record<AlertLevel, number> = { normal: 0.25, watch: 0.55, warning: 1 };
+
+export function estimateForLevel(estimate: ImpactEstimate, level: AlertLevel): ImpactEstimate {
+  const factor = LEVEL_IMPACT_FACTOR[level];
+  const scale = (value: number) => Math.round(value * factor);
+  return {
+    peopleAtRisk: scale(estimate.peopleAtRisk),
+    deaths: scale(estimate.deaths),
+    injured: scale(estimate.injured),
+    displaced: scale(estimate.displaced),
+    properties: scale(estimate.properties),
+    farmlandHa: scale(estimate.farmlandHa),
+    economicLossM: scale(estimate.economicLossM),
+  };
+}
+
+export function sumEstimates(estimates: ImpactEstimate[]): ImpactEstimate {
+  return estimates.reduce<ImpactEstimate>(
+    (total, item) => ({
+      peopleAtRisk: total.peopleAtRisk + item.peopleAtRisk,
+      deaths: total.deaths + item.deaths,
+      injured: total.injured + item.injured,
+      displaced: total.displaced + item.displaced,
+      properties: total.properties + item.properties,
+      farmlandHa: total.farmlandHa + item.farmlandHa,
+      economicLossM: total.economicLossM + item.economicLossM,
+    }),
+    { peopleAtRisk: 0, deaths: 0, injured: 0, displaced: 0, properties: 0, farmlandHa: 0, economicLossM: 0 },
+  );
 }

@@ -786,6 +786,37 @@ tbody tr { cursor: pointer; }
 .slider-status { margin-left: 6px; font-size: 11px; font-weight: 700; color: #6b7c76; }
 @keyframes updateIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 
+/* Hazard rows in the state panel */
+.state-hazard-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #edf2f0; }
+.state-hazard-row:last-child { border-bottom: 0; }
+.state-hazard-main { display: grid; gap: 2px; min-width: 0; }
+.state-hazard-main strong { font-size: 13px; color: #17352b; }
+.state-hazard-main span { font-size: 12px; color: #5f716b; }
+.state-hazard-level { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; padding: 3px 8px; border-radius: 999px; }
+.state-hazard-level.warning { background: #fde7e7; color: #9a1a1a; }
+.state-hazard-level.watch { background: #fff1e3; color: #b85f00; }
+.state-hazard-level.normal { background: #e9f7f1; color: #006b43; }
+
+/* Impact estimates */
+.impact-estimate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 10px; }
+.impact-stat { border: 1px solid #e3ece8; border-radius: 12px; padding: 12px 14px; background: #fbfefd; display: grid; gap: 3px; }
+.impact-stat span { font-size: 11px; color: #6b7c76; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.impact-stat strong { font-size: 23px; color: #122b23; line-height: 1.1; }
+.impact-stat small { font-size: 11px; color: #6b7c76; }
+.impact-stat-danger { background: #fdf1f1; border-color: #f3d4d4; }
+.impact-stat-danger strong { color: #9a1a1a; }
+.impact-stat-danger small { color: #9a5a5a; }
+
+/* Emergency response officer playbook */
+.ero-playbook { padding: 22px; display: grid; gap: 18px; }
+.ero-playbook-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ero-playbook-image { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; }
+.ero-playbook-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ero-playbook-title h3 { margin: 0; font-size: 22px; color: #122b23; }
+.ero-playbook-copy p { margin: 8px 0 0; }
+.ero-step-list { margin: 0; }
+.ero-playbook-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
 /* NCC incident report desk */
 .ncc-desk-brand { display: flex; align-items: center; gap: 18px; }
 .ncc-desk-logo {
@@ -878,6 +909,8 @@ tbody tr { cursor: pointer; }
   .alert-action-grid { padding: 16px; }
   .ncc-form { grid-template-columns: 1fr; }
   .ncc-status-grid { grid-template-columns: 1fr; }
+  .ero-playbook-head { grid-template-columns: 1fr; }
+  .ero-playbook-image { height: 180px; }
   .ncc-desk-brand { align-items: flex-start; }
   .ncc-report-grid { grid-template-columns: 1fr; }
   .updates-slider { padding: 16px; }

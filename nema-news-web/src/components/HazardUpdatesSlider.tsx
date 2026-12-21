@@ -64,7 +64,7 @@ export function HazardUpdatesSlider({ hazards, onSelectState }: HazardUpdatesSli
             </div>
             <h3>{hazard.title}</h3>
             <p>{hazard.summary}</p>
-            <p className="fine-print">{hazard.state} • {hazard.source} • {hazard.time}</p>
+            <p className="fine-print">{hazard.lga ? `${hazard.lga}, ` : ''}{hazard.state} • {hazard.source} • {hazard.time}</p>
             <div className="update-slide-actions">
               <button className="text-button" type="button" onClick={() => onSelectState(hazard.state)}>
                 View on map →

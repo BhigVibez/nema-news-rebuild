@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { findProfileBySlug, levelFromRank, rankForLevel } from '../data/hazardProfiles';
+import { IMPACT_ESTIMATE_NOTE, ImpactEstimateGrid } from '../components/ImpactEstimate';
+import { estimateForLevel, findProfileBySlug, levelFromRank, rankForLevel } from '../data/hazardProfiles';
 import type { FeedSnapshot } from '../types';
 import { formatTime, levelLabel } from '../utils';
 
@@ -63,6 +64,11 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
             <p>{profile.impact}</p>
           </div>
           <div className="hazard-detail-block">
+            <p className="eyebrow dark">Estimated casualties and losses</p>
+            <ImpactEstimateGrid estimate={estimateForLevel(profile.impactEstimate, level)} />
+            <p className="fine-print">{IMPACT_ESTIMATE_NOTE}</p>
+          </div>
+          <div className="hazard-detail-block">
             <p className="eyebrow dark">Recommended action</p>
             <p>{profile.action}</p>
           </div>
@@ -115,7 +121,7 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
               <article className={`item-card item-${hazard.level}`} key={hazard.id}>
                 <div className="item-top">
                   <span className={`status-pill ${hazard.level}`}>{levelLabel(hazard.level)}</span>
-                  <span className="item-type">{hazard.state}</span>
+                  <span className="item-type">{hazard.state}{hazard.lga ? ` · ${hazard.lga}` : ''}</span>
                 </div>
                 <h3>{hazard.title}</h3>
                 <p>{hazard.summary}</p>

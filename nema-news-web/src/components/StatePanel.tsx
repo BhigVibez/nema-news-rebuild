@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { findProfileForHazardType } from '../data/hazardProfiles';
 import type { HazardEvent, StateStatus } from '../types';
 import { formatTime, levelLabel } from '../utils';
 
@@ -65,14 +66,21 @@ export function StatePanel({ state, hazards, onClose, variant = 'card' }: StateP
       </div>
 
       {stateHazards.length > 0 && (
-        <div className="mini-list">
-          <h3>Markers in this state</h3>
-          {stateHazards.map((hazard) => (
-            <p key={hazard.id}>
-              <span className={`mini-dot ${hazard.level}`} />
-              {hazard.title}
-            </p>
-          ))}
+        <div className="mini-list state-hazard-list">
+          <h3>Hazards reported in this state</h3>
+          {stateHazards.map((hazard) => {
+            const profile = findProfileForHazardType(hazard.type);
+            return (
+              <div className="state-hazard-row" key={hazard.id}>
+                <span className={`mini-dot ${hazard.level}`} />
+                <span className="state-hazard-main">
+                  <strong>{profile?.label ?? hazard.type}</strong>
+                  <span>{hazard.title}{hazard.lga ? ` · ${hazard.lga} LGA` : ''}</span>
+                </span>
+                <span className={`state-hazard-level ${hazard.level}`}>{levelLabel(hazard.level)}</span>
+              </div>
+            );
+          })}
         </div>
       )}
 

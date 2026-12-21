@@ -1,5 +1,7 @@
+import { IMPACT_ESTIMATE_NOTE, ImpactEstimateGrid } from '../components/ImpactEstimate';
 import { StatePanel } from '../components/StatePanel';
 import { StateTable } from '../components/StateTable';
+import { estimateForLevel, HAZARD_PROFILES, levelFromRank, rankForLevel, sumEstimates } from '../data/hazardProfiles';
 import type { FeedSnapshot, StateStatus } from '../types';
 import { highestLevel, levelLabel } from '../utils';
 
@@ -16,6 +18,15 @@ interface Props {
 export function ForecastPage({ feed, selected, selectedState, onSelectState, onCloseState, query, onQueryChange }: Props) {
   const top = highestLevel(feed.states.map((s) => s.level));
   const impacted = feed.states.filter((s) => s.level !== 'normal');
+
+  const totalEstimate = sumEstimates(
+    HAZARD_PROFILES.map((profile) => {
+      const rank = feed.hazards
+        .filter((hazard) => hazard.type === profile.key)
+        .reduce((max, hazard) => Math.max(max, rankForLevel(hazard.level)), 0);
+      return estimateForLevel(profile.impactEstimate, levelFromRank(rank));
+    }),
+  );
 
   return (
     <>
@@ -47,6 +58,18 @@ export function ForecastPage({ feed, selected, selectedState, onSelectState, onC
             <p className="fine-print">Source: {feed.live ? 'Live feed' : 'Awaiting live feed'} - Updated: {new Date(feed.generatedAt).toLocaleString()}</p>
           </div>
         </div>
+      </section>
+
+      <section className="content-card section-block">
+        <div className="card-heading">
+          <div>
+            <p className="map-kicker">Reference planning scenario</p>
+            <h2>Estimated casualties and losses</h2>
+            <p className="muted">Combined estimate across all hazards at their current alert levels.</p>
+          </div>
+        </div>
+        <ImpactEstimateGrid estimate={totalEstimate} />
+        <p className="fine-print">{IMPACT_ESTIMATE_NOTE}</p>
       </section>
 
       <section className="map-layout">

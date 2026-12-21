@@ -44,10 +44,17 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
       zoomDelta: 0.5,
     });
 
+    // Dedicated panes keep the drawing order stable while layers load:
+    // state fill at the bottom, LGA detail above it, hazard markers on top.
+    map.createPane('statePane').style.zIndex = '400';
+    map.createPane('lgaPane').style.zIndex = '410';
+    map.createPane('hazardPane').style.zIndex = '420';
+
     const geo = L.geoJSON(GEO, {
+      pane: 'statePane',
       style: (feature) => ({
         color: '#ffffff',
-        weight: selectedState && featureName(feature) === selectedState ? 3 : 1,
+        weight: selectedState && featureName(feature) === selectedState ? 3 : 1.6,
         fillColor: COLORS.normal,
         fillOpacity: 0.62,
       }),
@@ -61,6 +68,27 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
     // Show Nigeria alone: fit the view to the national boundary.
     const bounds = geo.getBounds();
     map.fitBounds(bounds, { padding: [16, 16] });
+
+    // Local Government Area detail: thin boundaries, hover names and click-to-state.
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}geo/nigeria-lgas.geo.json`)
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((data: FeatureCollection<Geometry, { name: string; state: string }>) => {
+        if (cancelled || !mapRef.current) return;
+        L.geoJSON(data, {
+          pane: 'lgaPane',
+          style: { color: '#ffffff', weight: 0.7, opacity: 0.8, fill: true, fillOpacity: 0 },
+          onEachFeature: (feature, layer) => {
+            const lga = feature.properties?.name ?? 'LGA';
+            const state = feature.properties?.state ?? '';
+            layer.bindTooltip(`${lga} LGA${state ? ` · ${state}` : ''}`, { sticky: true, direction: 'top' });
+            layer.on('click', () => { if (state) onSelectState(state); });
+          },
+        }).addTo(map);
+      })
+      .catch(() => {
+        // The state map still works when the LGA detail cannot load.
+      });
 
     const hazardLayer = L.layerGroup().addTo(map);
 
@@ -76,6 +104,7 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
     hazardRef.current = hazardLayer;
 
     return () => {
+      cancelled = true;
       observer.disconnect();
       map.remove();
       mapRef.current = null;
@@ -109,13 +138,14 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
     layer.clearLayers();
     hazards.forEach((hazard) => {
       L.circleMarker([hazard.lat, hazard.lng], {
+        pane: 'hazardPane',
         radius: hazard.level === 'warning' ? 8 : 6,
         color: '#ffffff',
         weight: 2,
         fillColor: COLORS[hazard.level],
         fillOpacity: 1,
       })
-        .bindTooltip(`${hazard.title} - ${hazard.state} (${levelLabel(hazard.level)})`, {
+        .bindTooltip(`${hazard.title} - ${hazard.lga ? `${hazard.lga}, ` : ''}${hazard.state} (${levelLabel(hazard.level)})`, {
           sticky: true,
           direction: 'top',
         })
@@ -148,7 +178,7 @@ export function HazardMap({ states, hazards, selectedState, selected, onSelectSt
         )}
       </div>
       <p className="map-note">
-Nigeria state boundaries only. Colours show the current NEMA alert level (red = warning, orange = watch, green = normal). Drag and zoom to explore the country.
+Nigeria state and local government area (LGA) boundaries. LGA data: geoBoundaries / GRID3 (CC BY 4.0). Colours show the current NEMA alert level (red = warning, orange = watch, green = normal). Hover an LGA for its name; drag and zoom to explore.
       </p>
     </div>
   );
