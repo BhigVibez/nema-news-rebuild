@@ -10,6 +10,39 @@ interface StatePanelProps {
   variant?: 'card' | 'overlay';
 }
 
+function toNumber(value: string): number {
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function waterScore(value: string): number {
+  const lower = value.toLowerCase();
+  if (lower.includes('above')) return 90;
+  if (lower.includes('ris')) return 65;
+  return 35;
+}
+
+function MiniBar({ label, value, max, display, tone }: {
+  label: string;
+  value: number;
+  max: number;
+  display: string;
+  tone: string;
+}) {
+  const percent = Math.max(4, Math.min(100, Math.round((value / max) * 100)));
+  return (
+    <div className="mini-bar">
+      <div className="mini-bar-top">
+        <span>{label}</span>
+        <strong>{display}</strong>
+      </div>
+      <div className="mini-bar-track">
+        <span className={`mini-bar-fill ${tone}`} style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  );
+}
+
 export function StatePanel({ state, hazards, onClose, variant = 'card' }: StatePanelProps) {
   if (!state) {
     return (
@@ -63,6 +96,12 @@ export function StatePanel({ state, hazards, onClose, variant = 'card' }: StateP
         <span>Confidence: {state.confidence}</span>
         <span>Review: {state.approval}</span>
         <span>Updated: {formatTime(state.updatedAt)}</span>
+      </div>
+
+      <div className="state-mini-charts" aria-label="State conditions at a glance">
+        <MiniBar label="Humidity" value={toNumber(state.humidity)} max={100} display={state.humidity} tone="blue" />
+        <MiniBar label="Rainfall (24h)" value={toNumber(state.rainfall)} max={120} display={state.rainfall} tone="teal" />
+        <MiniBar label="Water level" value={waterScore(state.waterLevel)} max={100} display={state.waterLevel} tone="water" />
       </div>
 
       {stateHazards.length > 0 && (

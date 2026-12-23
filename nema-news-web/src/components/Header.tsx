@@ -1,5 +1,6 @@
-import { NavLink } from 'react-router-dom';
-import { MdaDropdown } from './MdaDropdown';
+import { useEffect, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { signOut } from '../auth';
 import { TopAgencies } from './TopAgencies';
 
 interface HeaderProps {
@@ -7,12 +8,24 @@ interface HeaderProps {
 }
 
 export function Header({ notifications }: HeaderProps) {
-  const count = notifications.length;
+  const navigate = useNavigate();
+  const [notices, setNotices] = useState(notifications);
+
+  useEffect(() => {
+    setNotices(notifications);
+  }, [notifications]);
+
+  const count = notices.length;
+
+  function handleSignOut() {
+    signOut();
+    navigate('/', { replace: true });
+  }
 
   return (
-    <header className="site-header">
+    <header className="site-header dashboard-header">
       <div className="header-inner">
-        <NavLink className="brand" to="/" aria-label="NEWS dashboard home">
+        <NavLink className="brand" to="/dashboard" aria-label="NEWS dashboard home">
           <span className="brand-mark">
             <img src="/logos/nigeria-coat-of-arms.svg" alt="Nigerian Coat of Arms" className="brand-logo" />
           </span>
@@ -42,33 +55,41 @@ export function Header({ notifications }: HeaderProps) {
               <div className="notification-dropdown-head">
                 <strong>Notifications</strong>
                 <span className="count-pill">{count}</span>
+                {count > 0 && (
+                  <button className="notification-clear" type="button" onClick={() => setNotices([])}>
+                    Clear all
+                  </button>
+                )}
               </div>
               {count === 0 ? (
-                <p className="muted notification-empty">No notifications in the current feed.</p>
+                <p className="muted notification-empty">No notifications right now.</p>
               ) : (
                 <ul className="notice-list notification-list">
-                  {notifications.map((notice, index) => (
+                  {notices.map((notice, index) => (
                     <li key={`${notice}-${index}`}>
                       <span className="notice-icon" aria-hidden="true">!</span>
                       <span>{notice}</span>
+                      <button
+                        className="notification-dismiss"
+                        type="button"
+                        aria-label={`Dismiss: ${notice}`}
+                        onClick={() => setNotices((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+                      >
+                        ×
+                      </button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="nav-row">
-        <nav className="main-nav" aria-label="Main navigation">
-          <NavLink to="/" end><span className="nav-dot nav-dot-green" aria-hidden="true" />Dashboard</NavLink>
-          <MdaDropdown />
-          <NavLink to="/hazards"><span className="nav-dot nav-dot-red" aria-hidden="true" />Hazard detection</NavLink>
-          <NavLink to="/forecast"><span className="nav-dot nav-dot-blue" aria-hidden="true" />Impact forecast</NavLink>
-          <NavLink to="/alerts"><span className="nav-dot nav-dot-orange" aria-hidden="true" />Actionable alerts</NavLink>
-          <NavLink to="/preparedness"><span className="nav-dot nav-dot-green" aria-hidden="true" />Preparedness</NavLink>
-        </nav>
+          <div className="header-user">
+            <span className="header-user-avatar" aria-hidden="true">A</span>
+            <span className="header-user-name">Admin</span>
+            <button className="header-signout" type="button" onClick={handleSignOut}>Sign out</button>
+          </div>
+        </div>
       </div>
     </header>
   );

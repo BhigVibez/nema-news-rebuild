@@ -20,7 +20,7 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
         <p className="eyebrow dark">Hazard impact forecast</p>
         <h1>Hazard not found</h1>
         <p>Choose a hazard from the landing page to see its impact forecast.</p>
-        <p><Link className="text-button" to="/">Back to hazard types →</Link></p>
+        <p><Link className="text-button" to="/hazards">Back to hazard types →</Link></p>
       </section>
     );
   }
@@ -38,7 +38,7 @@ export function HazardForecastPage({ feed, onSelectState }: Props) {
   return (
     <>
       <section className="page-intro hazard-detail-intro">
-        <Link className="back-link" to="/">← Hazard types by severity</Link>
+        <Link className="back-link" to="/hazards">← Hazard types by severity</Link>
         <div className="hazard-detail-title">
           <img className="hazard-detail-image" src={profile.image} alt={profile.imageAlt} />
           <div className="hazard-detail-copy">

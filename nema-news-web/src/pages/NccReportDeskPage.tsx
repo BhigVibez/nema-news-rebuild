@@ -62,6 +62,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
   const [scenarioFilter, setScenarioFilter] = useState('All');
   const [formOpen, setFormOpen] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [notice, setNotice] = useState('');
   const [shareUrl, setShareUrl] = useState('');
   const [form, setForm] = useState<ReportForm>({
@@ -138,6 +139,7 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
     setSelectedId(report.id);
     setShareUrl('');
     setNotice('');
+    setConfirmDelete(false);
   }
 
   function viewReport(report: ScenarioReport) {
@@ -191,6 +193,24 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
   function openForm() {
     setForm((current) => ({ ...current, state: searchParams.get('state') ?? current.state }));
     setFormOpen(true);
+  }
+
+  function deleteReport(report: ScenarioReport) {
+    const remaining = reports.filter((item) => item.id !== report.id);
+    setLocalReports((current) => current.filter((item) => item.id !== report.id));
+    setStatuses((current) => {
+      const next = { ...current };
+      delete next[report.id];
+      return next;
+    });
+    setConfirmDelete(false);
+    setShareUrl('');
+    if (remaining.length > 0) {
+      setSelectedId(remaining[0].id);
+      setNotice('Record deleted from this browser. Showing the next report.');
+    } else {
+      setViewOpen(false);
+    }
   }
 
   function saveReport(event: FormEvent) {
@@ -340,8 +360,15 @@ export function NccReportDeskPage({ feed }: { feed: FeedSnapshot }) {
               <div className="ncc-report-actions">
                 <button className="button-link secondary" type="button" onClick={() => void shareReport(selected)}>Share</button>
                 <button className="button-link secondary" type="button" onClick={() => { setViewOpen(false); startRecord(selected); }}>Record update</button>
-                <button className="button-link secondary" type="button" onClick={() => markBroadcast(selected)}>Broadcast</button>
+                <button className="button-link secondary" type="button" onClick={() => markBroadcast(selected)}>Send broadcast</button>
                 {selectedProfile && <Link className="button-link secondary" to={`/forecast/${selectedProfile.slug}`}>Open forecast</Link>}
+                {selected.origin === 'local' && (
+                  confirmDelete ? (
+                    <button className="button-link danger" type="button" onClick={() => deleteReport(selected)}>Confirm delete</button>
+                  ) : (
+                    <button className="button-link secondary" type="button" onClick={() => setConfirmDelete(true)}>Delete record</button>
+                  )
+                )}
               </div>
               {notice && <p className="ncc-notice" role="status">{notice}</p>}
               {shareUrl && <label className="ncc-share-field">Share link<input readOnly value={shareUrl} onFocus={(event) => event.currentTarget.select()} /></label>}

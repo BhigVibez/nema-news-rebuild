@@ -43,11 +43,38 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
 
   return (
     <>
+      <section className="dashboard-head">
+        <div>
+          <h1>National situation</h1>
+          <p className="muted">Latest updates, the hazard map and hazard severity in one view.</p>
+        </div>
+        <span className={`status-pill ${hazardTypeRows[0].level}`}>{levelLabel(hazardTypeRows[0].level)}</span>
+      </section>
+
+      {feed.notice && <div className="notice-banner" role="status"><strong>Status:</strong> {feed.notice}</div>}
+
+      <section className="section-block">
+        <div className="content-card">
+          <div className="card-heading">
+            <div>
+              <p className="map-kicker">Latest updates</p>
+              <h2>Latest hazard updates</h2>
+              <p className="muted">Open a report to see the state details and actions.</p>
+            </div>
+            <Link className="text-button" to="/hazards">See all hazards →</Link>
+          </div>
+          <HazardUpdatesSlider hazards={topHazards} onSelectState={onSelectState} />
+        </div>
+      </section>
+
+      <section className="map-layout map-layout-full" id="map">
+        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} selected={selected} onSelectState={onSelectState} onCloseState={onCloseState} />
+      </section>
+
       <section className="hazard-severity-hero" aria-labelledby="hazard-severity-title">
         <div className="hazard-severity-head">
           <div>
-            <p className="eyebrow dark">Nigeria hazard situation</p>
-            <h1 id="hazard-severity-title">Hazard types by severity in Nigeria</h1>
+            <h2 id="hazard-severity-title">Hazard types by severity in Nigeria</h2>
             <p className="hazard-severity-copy">
               Hover over a hazard to see its image and impact details. Open it for the full forecast.
             </p>
@@ -113,25 +140,6 @@ export function DashboardPage({ feed, selected, selectedState, onSelectState, on
         </p>
       </section>
 
-      {feed.notice && <div className="notice-banner" role="status"><strong>Status:</strong> {feed.notice}</div>}
-
-      <section className="map-layout map-layout-full" id="map">
-        <HazardMap states={feed.states} hazards={feed.hazards} selectedState={selectedState} selected={selected} onSelectState={onSelectState} onCloseState={onCloseState} />
-      </section>
-
-      <section className="section-block">
-        <div className="content-card">
-          <div className="card-heading">
-            <div>
-              <p className="map-kicker">Latest updates</p>
-              <h2>Latest hazard updates</h2>
-              <p className="muted">Open a report to see the state details and actions.</p>
-            </div>
-            <Link className="text-button" to="/hazards">See all hazards →</Link>
-          </div>
-          <HazardUpdatesSlider hazards={topHazards} onSelectState={onSelectState} />
-        </div>
-      </section>
     </>
   );
 }

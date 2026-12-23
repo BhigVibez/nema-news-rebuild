@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BoatPanel } from '../components/BoatPanel';
 import { Resources } from '../components/Resources';
-import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
-import type { FeedSnapshot } from '../types';
+import { estimateForLevel, HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
+import type { AlertLevel, FeedSnapshot } from '../types';
 import { levelLabel } from '../utils';
+
+const LEVELS: AlertLevel[] = ['normal', 'watch', 'warning'];
 
 interface Props {
   feed: FeedSnapshot;
@@ -38,6 +40,9 @@ export function PreparednessPage({ feed, onSelectState }: Props) {
     .reduce((max, hazard) => Math.max(max, rankForLevel(hazard.level)), 0);
   const level = levelFromRank(rank);
   const firstState = feed.hazards.find((hazard) => hazard.type === profile.key)?.state;
+  const levelEstimates = LEVELS.map((lvl) => ({ level: lvl, estimate: estimateForLevel(profile.impactEstimate, lvl) }));
+  const maxDeaths = Math.max(...levelEstimates.map((item) => item.estimate.deaths), 1);
+  const maxDisplaced = Math.max(...levelEstimates.map((item) => item.estimate.displaced), 1);
 
   return (
     <>
@@ -99,6 +104,37 @@ export function PreparednessPage({ feed, onSelectState }: Props) {
               </li>
             ))}
           </ol>
+          <div className="ero-chart">
+            <div className="ero-chart-head">
+              <p className="eyebrow dark">Estimated impact by alert level</p>
+              <span className="fine-print">Reference model, not a live prediction</span>
+            </div>
+            <div className="ero-chart-grid">
+              {levelEstimates.map(({ level: lvl, estimate }) => (
+                <div className={`ero-chart-col level-${lvl}`} key={lvl}>
+                  <span className="ero-chart-level">{levelLabel(lvl)}</span>
+                  <div className="ero-chart-bars">
+                    <span
+                      className="ero-bar ero-bar-deaths"
+                      style={{ height: `${Math.max(6, (estimate.deaths / maxDeaths) * 100)}%` }}
+                      title={`Estimated deaths: ${estimate.deaths}`}
+                    />
+                    <span
+                      className="ero-bar ero-bar-displaced"
+                      style={{ height: `${Math.max(6, (estimate.displaced / maxDisplaced) * 100)}%` }}
+                      title={`People displaced: ${estimate.displaced}`}
+                    />
+                  </div>
+                  <span className="ero-chart-value">{estimate.deaths} lives</span>
+                  <span className="ero-chart-value muted">{estimate.displaced.toLocaleString()} displaced</span>
+                </div>
+              ))}
+            </div>
+            <div className="ero-chart-legend">
+              <span><i className="ero-legend-deaths" /> Estimated deaths</span>
+              <span><i className="ero-legend-displaced" /> People displaced</span>
+            </div>
+          </div>
           <div className="ero-playbook-actions">
             <Link className="button-link" to={`/forecast/${profile.slug}`}>Open impact forecast</Link>
             <Link className="button-link secondary" to="/mda/ncc">Open NCC report desk</Link>

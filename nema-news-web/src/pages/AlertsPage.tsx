@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ConflictPanel } from '../components/ConflictPanel';
 import { HAZARD_PROFILES, levelFromRank, rankForLevel } from '../data/hazardProfiles';
@@ -12,6 +13,9 @@ interface Props {
 }
 
 export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
+  const [openKey, setOpenKey] = useState<string | null>(HAZARD_PROFILES[0].key);
+  const [doneSteps, setDoneSteps] = useState<Record<string, boolean>>({});
+
   const currentLevels = new Map(
     HAZARD_PROFILES.map((profile) => {
       const rank = feed.hazards
@@ -43,25 +47,57 @@ export function AlertsPage({ feed, area, onAreaChange, onSelectState }: Props) {
         <div className="hazard-action-grid">
           {HAZARD_PROFILES.map((profile) => {
             const level = currentLevels.get(profile.key) ?? 'normal';
+            const isOpen = openKey === profile.key;
+            const completed = profile.steps.filter((_, index) => doneSteps[`${profile.key}-${index}`]).length;
+            const percent = Math.round((completed / profile.steps.length) * 100);
             return (
-              <article className="hazard-action-card" key={profile.key}>
-                <div className="hazard-action-head">
-                  <h3>{profile.label}</h3>
-                  <span className={`status-pill ${level}`}>{levelLabel(level)}</span>
-                </div>
-                <p className="muted hazard-action-desc">{profile.description}</p>
-                <p className="eyebrow dark">Steps to take</p>
-                <ol className="action-step-list">
-                  {profile.steps.map((step, index) => (
-                    <li key={step}>
-                      <span className="step-num" aria-hidden="true">{index + 1}</span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-                <Link className="text-button" to={`/forecast/${profile.slug}`}>
-                  View impact forecast →
-                </Link>
+              <article className={`hazard-action-card ${isOpen ? 'is-open' : ''}`} key={profile.key}>
+                <button
+                  className="hazard-action-toggle"
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenKey(isOpen ? null : profile.key)}
+                >
+                  <span className="hazard-action-head">
+                    <h3>{profile.label}</h3>
+                    <span className={`status-pill ${level}`}>{levelLabel(level)}</span>
+                  </span>
+                  <span className="hazard-action-progress">
+                    <span className="hazard-action-progress-track" aria-hidden="true">
+                      <span style={{ width: `${percent}%` }} />
+                    </span>
+                    <span>{completed} / {profile.steps.length} done</span>
+                  </span>
+                  <span className="hazard-action-chevron" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                </button>
+                {isOpen && (
+                  <div className="hazard-action-body">
+                    <p className="muted hazard-action-desc">{profile.description}</p>
+                    <p className="eyebrow dark">Steps to take</p>
+                    <ol className="action-step-list">
+                      {profile.steps.map((step, index) => {
+                        const stepKey = `${profile.key}-${index}`;
+                        const checked = Boolean(doneSteps[stepKey]);
+                        return (
+                          <li key={step} className={checked ? 'is-done' : ''}>
+                            <label className="step-check">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => setDoneSteps((current) => ({ ...current, [stepKey]: !current[stepKey] }))}
+                              />
+                              <span className="step-num" aria-hidden="true">{index + 1}</span>
+                              <span>{step}</span>
+                            </label>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                    <Link className="text-button" to={`/forecast/${profile.slug}`}>
+                      View impact forecast →
+                    </Link>
+                  </div>
+                )}
               </article>
             );
           })}
