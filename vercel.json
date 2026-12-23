@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd nema-news-web && npm install",
+  "buildCommand": "cd nema-news-web && npm run build",
+  "outputDirectory": "nema-news-web/dist"
+}
