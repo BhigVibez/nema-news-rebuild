@@ -1,16 +1,13 @@
 ﻿import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { ReactElement } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { DashboardRail } from './components/DashboardRail';
 import { Header } from './components/Header';
-import { isSignedIn } from './auth';
 import { AlertsPage } from './pages/AlertsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ForecastPage } from './pages/ForecastPage';
 import { HazardForecastPage } from './pages/HazardForecastPage';
 import { HazardsPage } from './pages/HazardsPage';
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
 import { MdaDirectoryPage } from './pages/MdaDirectoryPage';
 import { NccReportDeskPage } from './pages/NccReportDeskPage';
 import { PreparednessPage } from './pages/PreparednessPage';
@@ -19,12 +16,6 @@ import type { FeedSnapshot } from './types';
 import { highestLevel, levelLabel } from './utils';
 
 const FEED_CONFIGURED = Boolean(import.meta.env.VITE_NEWS_FEED_URL);
-
-function RequireAuth({ children }: { children: ReactElement }) {
-  const location = useLocation();
-  if (!isSignedIn()) return <Navigate to="/login" replace state={{ from: location }} />;
-  return children;
-}
 
 export default function App() {
   const [feed, setFeed] = useState<FeedSnapshot | null>(null);
@@ -36,7 +27,7 @@ export default function App() {
   const location = useLocation();
 
   const selectedState = searchParams.get('state');
-  const isPublic = location.pathname === '/' || location.pathname === '/login';
+  const isLanding = location.pathname === '/';
 
   const refresh = useCallback(async () => {
     try {
@@ -102,23 +93,23 @@ export default function App() {
   }
 
   return (
-    <div className={`app-shell ${isPublic ? 'app-shell-public' : ''}`} id="top">
-      {!isPublic && <Header notifications={feed.notifications} />}
+    <div className={`app-shell ${isLanding ? 'app-shell-public' : ''}`} id="top">
+      {!isLanding && <Header notifications={feed.notifications} />}
 
-      <div className={isPublic ? 'public-frame' : 'dashboard-frame'}>
-        <main className={isPublic ? 'public-main' : 'dashboard-main'}>
+      <div className={isLanding ? 'public-frame' : 'dashboard-frame'}>
+        <main className={isLanding ? 'public-main' : 'dashboard-main'}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" element={<Navigate to="/dashboard" replace />} />
 
-            <Route path="/dashboard" element={<RequireAuth><DashboardPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={(name) => { handleSelectState(name); }} onCloseState={handleCloseState} /></RequireAuth>} />
-            <Route path="/hazards" element={<RequireAuth><HazardsPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} /></RequireAuth>} />
-            <Route path="/forecast" element={<RequireAuth><ForecastPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} query={query} onQueryChange={setQuery} /></RequireAuth>} />
-            <Route path="/forecast/:slug" element={<RequireAuth><HazardForecastPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} /></RequireAuth>} />
-            <Route path="/alerts" element={<RequireAuth><AlertsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} /></RequireAuth>} />
-            <Route path="/preparedness" element={<RequireAuth><PreparednessPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} /></RequireAuth>} />
-            <Route path="/mdas" element={<RequireAuth><MdaDirectoryPage /></RequireAuth>} />
-            <Route path="/mda/ncc" element={<RequireAuth><NccReportDeskPage feed={feed} /></RequireAuth>} />
+            <Route path="/dashboard" element={<DashboardPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={(name) => { handleSelectState(name); }} onCloseState={handleCloseState} />} />
+            <Route path="/hazards" element={<HazardsPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} />} />
+            <Route path="/forecast" element={<ForecastPage feed={feed} selected={selected} selectedState={selectedState} onSelectState={handleSelectState} onCloseState={handleCloseState} query={query} onQueryChange={setQuery} />} />
+            <Route path="/forecast/:slug" element={<HazardForecastPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+            <Route path="/alerts" element={<AlertsPage feed={feed} area={area} onAreaChange={setArea} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+            <Route path="/preparedness" element={<PreparednessPage feed={feed} onSelectState={(name) => { handleSelectState(name); navigate(`/forecast?state=${encodeURIComponent(name)}`); }} />} />
+            <Route path="/mdas" element={<MdaDirectoryPage />} />
+            <Route path="/mda/ncc" element={<NccReportDeskPage feed={feed} />} />
             <Route path="/mda" element={<Navigate to="/mdas" replace />} />
             <Route path="/states" element={<Navigate to="/forecast" replace />} />
             <Route path="/boats" element={<Navigate to="/preparedness" replace />} />
@@ -129,10 +120,10 @@ export default function App() {
           </Routes>
         </main>
 
-        {!isPublic && <DashboardRail />}
+        {!isLanding && <DashboardRail />}
       </div>
 
-      {!isPublic && (
+      {!isLanding && (
         <footer className="site-footer">
           <p>Nigeria Early Warning System (NEWS) - Unified National Multi-hazard Early Warning Portal.</p>
           <p className="fine-print">

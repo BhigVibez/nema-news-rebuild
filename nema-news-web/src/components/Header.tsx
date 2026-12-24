@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { signOut } from '../auth';
+import { NavLink } from 'react-router-dom';
 import { TopAgencies } from './TopAgencies';
 
 interface HeaderProps {
@@ -8,7 +7,6 @@ interface HeaderProps {
 }
 
 export function Header({ notifications }: HeaderProps) {
-  const navigate = useNavigate();
   const [notices, setNotices] = useState(notifications);
 
   useEffect(() => {
@@ -16,11 +14,6 @@ export function Header({ notifications }: HeaderProps) {
   }, [notifications]);
 
   const count = notices.length;
-
-  function handleSignOut() {
-    signOut();
-    navigate('/', { replace: true });
-  }
 
   return (
     <header className="site-header dashboard-header">
@@ -84,11 +77,6 @@ export function Header({ notifications }: HeaderProps) {
             </div>
           </div>
 
-          <div className="header-user">
-            <span className="header-user-avatar" aria-hidden="true">A</span>
-            <span className="header-user-name">Admin</span>
-            <button className="header-signout" type="button" onClick={handleSignOut}>Sign out</button>
-          </div>
         </div>
       </div>
     </header>

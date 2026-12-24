@@ -37,7 +37,7 @@ export function LandingPage() {
           ))}
         </div>
         <div className="landing-nav-actions">
-          <Link className="landing-signin" to="/login">Sign in</Link>
+          <Link className="landing-portal-link" to="/dashboard">Open dashboard</Link>
         </div>
       </header>
 
@@ -48,8 +48,8 @@ export function LandingPage() {
         <p className="landing-sub">Unified National Multi-hazard Early Warning Portal</p>
         <p className="landing-lead">See the hazard, understand the impact, and act early.</p>
         <div className="landing-cta">
-          <Link className="button-link" to="/login">Sign in</Link>
-          <Link className="button-link secondary" to="/dashboard">Open dashboard</Link>
+          <Link className="button-link" to="/dashboard">Open dashboard</Link>
+          <Link className="button-link secondary" to="/hazards">Hazard detection</Link>
         </div>
         <span className="landing-scroll-hint" aria-hidden="true">Scroll ↓</span>
       </section>
@@ -92,7 +92,7 @@ export function LandingPage() {
 
       <footer className="landing-footer">
         <span>Nigeria Early Warning System (NEWS)</span>
-        <Link to="/login">Officer sign in →</Link>
+        <Link to="/dashboard">Open dashboard →</Link>
       </footer>
     </div>
   );

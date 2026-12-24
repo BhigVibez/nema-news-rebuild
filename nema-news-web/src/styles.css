@@ -1010,17 +1010,6 @@ body { font-size: var(--fs-base); }
 .dashboard-header .header-inner { padding: 12px 22px; gap: 16px; }
 .dashboard-header .brand-copy strong { font-size: 15px; }
 .dashboard-header .brand-sub { font-size: 11px; }
-.header-user { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.header-user-avatar {
-  width: 30px; height: 30px; border-radius: 999px; background: #ffd9a3; color: #8a5200;
-  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
-}
-.header-user-name { font-size: var(--fs-sm); font-weight: 800; color: #fff; }
-.header-signout {
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff;
-  border-radius: 999px; padding: 6px 12px; font-size: var(--fs-xs); font-weight: 800; cursor: pointer;
-}
-.header-signout:hover { background: rgba(255,255,255,.2); }
 .notification-clear {
   margin-left: auto; background: none; border: 0; padding: 2px 4px; color: #0f5f3f;
   font-size: var(--fs-xs); font-weight: 900; cursor: pointer; text-transform: uppercase; letter-spacing: .04em;
@@ -1081,7 +1070,6 @@ body { font-size: var(--fs-base); }
 @media (max-width: 620px) {
   .dashboard-rail { grid-template-columns: 1fr 1fr; }
   .rail-link { font-size: var(--fs-sm); padding: 7px 8px; }
-  .header-user-name { display: none; }
 }
 
 /* ============================================================
@@ -1116,11 +1104,11 @@ body { font-size: var(--fs-base); }
 }
 .landing-nav-logo img { width: 26px; height: 26px; object-fit: contain; }
 .landing-nav-actions { flex: 0 0 auto; }
-.landing-signin {
+.landing-portal-link {
   display: inline-flex; padding: 8px 16px; border-radius: 999px; border: 1px solid #cfe0d8;
   color: #0f5f3f; font-size: 13px; font-weight: 800; text-decoration: none; background: #fff;
 }
-.landing-signin:hover { background: #eef7f3; }
+.landing-portal-link:hover { background: #eef7f3; }
 .landing-hero { text-align: center; padding: clamp(44px, 9vh, 96px) 20px 44px; max-width: 920px; margin: 0 auto; }
 .landing-coat { width: 86px; height: 86px; object-fit: contain; }
 .landing-kicker {
@@ -1189,26 +1177,6 @@ body { font-size: var(--fs-base); }
 @media (max-width: 460px) {
   .landing-mda-stack { grid-template-columns: 1fr; }
 }
-
-/* ============================================================
-   Login page
-   ============================================================ */
-.login-page { min-height: 100vh; background: radial-gradient(900px 500px at 20% -10%, #e6f4ec, #fff 65%); }
-.login-nav { position: static; }
-.login-main { display: flex; justify-content: center; padding: clamp(28px, 8vh, 72px) 20px; }
-.login-card {
-  width: min(440px, 100%); background: #fff; border: 1px solid var(--line);
-  border-radius: 20px; padding: clamp(22px, 4vw, 34px); box-shadow: var(--shadow-lg);
-  display: grid; gap: 14px; align-content: start;
-}
-.login-card h1 { margin: 0; font-size: var(--fs-2xl); }
-.login-card p { margin: 0; }
-.login-card label { display: grid; gap: 6px; font-size: var(--fs-sm); font-weight: 800; color: #45605a; }
-.login-card input { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: var(--fs-base); }
-.login-card input:focus { outline: 2px solid rgba(0,135,81,.35); outline-offset: 1px; }
-.login-submit { justify-content: center; width: 100%; padding: 12px 16px; }
-.login-error { color: #9a1a1a; font-weight: 700; font-size: 13px; }
-.login-hint { font-size: var(--fs-sm); color: #6b7c76; line-height: 1.6; }
 
 /* ============================================================
    MDA directory
